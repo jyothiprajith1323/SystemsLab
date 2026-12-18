@@ -25,7 +25,7 @@
     {
      "id": "beej-c",
      "role": "required",
-     "sections": "Whole guide, chapters 1-12"
+     "sections": "Whole guide (read in order)"
     },
     {
      "id": "cppref",
@@ -62,7 +62,7 @@
    "competencies": [
     {
      "id": "P02.M01.c1",
-     "title": "Core C fluency"
+     "title": "Use C types, control flow and integer conversions correctly"
     }
    ],
    "acceptance_criteria": [
@@ -146,12 +146,12 @@
     {
      "id": "beej-c",
      "role": "required",
-     "sections": "Pointers; Arrays; Strings; Pointers II chapters"
+     "sections": "Ch.5 Pointers; Ch.6 Arrays; Ch.7 Strings; Ch.11 Pointers II: Arithmetic"
     },
     {
      "id": "dis",
      "role": "supplementary",
-     "sections": "the arrays, strings and pointers sections"
+     "sections": "2.2 C Pointer Variables; 2.5 Arrays in C; 2.6 Strings and the String Library"
     }
    ],
    "exercises": [
@@ -273,12 +273,12 @@
     {
      "id": "dis",
      "role": "required",
-     "sections": "Ch.2 Structs"
+     "sections": "2.7 Structs (and 1.6 Structs for the basics)"
     },
     {
      "id": "csapp",
      "role": "supplementary",
-     "sections": "Ch.3.9 Heterogeneous Data Structures"
+     "sections": "Ch.3 section 3.9 Heterogeneous Data Structures"
     }
    ],
    "exercises": [
@@ -394,7 +394,7 @@
     {
      "id": "dis",
      "role": "required",
-     "sections": "the C pointers and memory layout chapter"
+     "sections": "2.1 Parts of Program Memory and Scope; 2.2 C Pointer Variables"
     },
     {
      "id": "man7",
@@ -404,7 +404,7 @@
     {
      "id": "csapp",
      "role": "advanced",
-     "sections": "Ch.9.9 Dynamic Memory Allocation"
+     "sections": "Ch.9 section 9.9 Dynamic Memory Allocation"
     }
    ],
    "exercises": [
@@ -654,12 +654,12 @@
     {
      "id": "algo-erickson",
      "role": "required",
-     "sections": "Hash tables; Amortized analysis (search the chapter index for these topics)"
+     "sections": "Lecture notes 'Hashing' and 'Amortized Analysis' (linked from the same page)"
     },
     {
      "id": "beej-c",
      "role": "supplementary",
-     "sections": "Structs and Dynamic memory"
+     "sections": "Ch.8 Structs; the Manual Memory Allocation chapter"
     }
    ],
    "exercises": [
@@ -791,7 +791,7 @@
     {
      "id": "csapp",
      "role": "advanced",
-     "sections": "Ch.6"
+     "sections": "Ch.6 The Memory Hierarchy"
     }
    ],
    "exercises": [
@@ -950,7 +950,7 @@
    "competencies": [
     {
      "id": "P02.M08.c1",
-     "title": "Defensive C engineering"
+     "title": "Handle errors, unit-test and fuzz C code"
     }
    ],
    "acceptance_criteria": [
@@ -1035,17 +1035,17 @@
     {
      "id": "csapp",
      "role": "required",
-     "sections": "Ch.9.9 Dynamic Memory Allocation (concepts)"
+     "sections": "Ch.9 section 9.9 Dynamic Memory Allocation (concepts)"
     },
     {
      "id": "drepper",
      "role": "supplementary",
-     "sections": "Memory allocation sections"
+     "sections": "Section 6 What Programmers Can Do (data layout and access patterns)"
     },
     {
      "id": "dis",
      "role": "supplementary",
-     "sections": "dynamic memory sections"
+     "sections": "2.4 Dynamic Memory Allocation"
     }
    ],
    "exercises": [
@@ -1168,7 +1168,7 @@
     {
      "id": "csapp",
      "role": "supplementary",
-     "sections": "Ch.9.9"
+     "sections": "Ch.9 section 9.9 Dynamic Memory Allocation"
     }
    ],
    "exercises": [

@@ -287,7 +287,7 @@
     {
      "id": "ostep",
      "role": "supplementary",
-     "sections": "Ch.42 Crash Consistency"
+     "sections": "Ch.42 FSCK and Journaling"
     }
    ],
    "exercises": [
@@ -881,9 +881,9 @@
    "id": "P08.M08",
    "title": "Systems engineering interview preparation",
    "phase": "P08",
-   "difficulty": 3,
+   "difficulty": 4,
    "optional": false,
-   "weight": 3,
+   "weight": 4,
    "prerequisites": [
     "P08.M06",
     "P01.M10"
@@ -942,7 +942,7 @@
    "competencies": [
     {
      "id": "P08.M08.c1",
-     "title": "Interview readiness"
+     "title": "Explain projects and solve systems problems under interview conditions"
     }
    ],
    "acceptance_criteria": [

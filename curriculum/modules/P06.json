@@ -538,7 +538,7 @@
     {
      "id": "ostep",
      "role": "required",
-     "sections": "Ch.7-10 CPU scheduling; Ch.26-32"
+     "sections": "Ch.7-10 CPU Scheduling; Ch.26 Concurrency and Threads; Ch.28 Locks"
     },
     {
      "id": "mit6181",
@@ -664,7 +664,7 @@
     {
      "id": "ostep",
      "role": "required",
-     "sections": "Ch.39-44 Filesystems"
+     "sections": "Ch.39 Files and Directories; Ch.40 File System Implementation; Ch.42 FSCK and Journaling"
     },
     {
      "id": "mit6181",
@@ -796,7 +796,7 @@
     {
      "id": "mit6181",
      "role": "required",
-     "sections": "Labs page (verify current lab list)"
+     "sections": "Labs page: Utilities, System calls, Page tables, Traps, Copy-on-write, Network driver, Lock, File system, mmap"
     },
     {
      "id": "xv6",

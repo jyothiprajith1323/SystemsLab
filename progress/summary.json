@@ -1,6 +1,5 @@
 {
  "schema_version": 1,
- "generated_seq": 3,
  "overall_percent": 0,
  "formula": "overall% = sum(weight x completed_missions/total_missions) / sum(weight) over core modules; optional modules have weight 0",
  "phases": [
@@ -10,7 +9,9 @@
    "percent": 0,
    "modules_done": 0,
    "modules_total": 11,
-   "optional": false
+   "optional": false,
+   "competencies_done": 0,
+   "competencies_total": 17
   },
   {
    "id": "P02",
@@ -18,7 +19,9 @@
    "percent": 0,
    "modules_done": 0,
    "modules_total": 10,
-   "optional": false
+   "optional": false,
+   "competencies_done": 0,
+   "competencies_total": 10
   },
   {
    "id": "P03",
@@ -26,7 +29,9 @@
    "percent": 0,
    "modules_done": 0,
    "modules_total": 8,
-   "optional": false
+   "optional": false,
+   "competencies_done": 0,
+   "competencies_total": 8
   },
   {
    "id": "P04",
@@ -34,7 +39,9 @@
    "percent": 0,
    "modules_done": 0,
    "modules_total": 6,
-   "optional": false
+   "optional": false,
+   "competencies_done": 0,
+   "competencies_total": 6
   },
   {
    "id": "P05",
@@ -42,7 +49,9 @@
    "percent": 0,
    "modules_done": 0,
    "modules_total": 6,
-   "optional": false
+   "optional": false,
+   "competencies_done": 0,
+   "competencies_total": 6
   },
   {
    "id": "P06",
@@ -50,7 +59,9 @@
    "percent": 0,
    "modules_done": 0,
    "modules_total": 7,
-   "optional": false
+   "optional": false,
+   "competencies_done": 0,
+   "competencies_total": 7
   },
   {
    "id": "P07",
@@ -58,7 +69,9 @@
    "percent": 0,
    "modules_done": 0,
    "modules_total": 7,
-   "optional": false
+   "optional": false,
+   "competencies_done": 0,
+   "competencies_total": 7
   },
   {
    "id": "P08",
@@ -66,7 +79,9 @@
    "percent": 0,
    "modules_done": 0,
    "modules_total": 8,
-   "optional": false
+   "optional": false,
+   "competencies_done": 0,
+   "competencies_total": 8
   },
   {
    "id": "OPT",
@@ -74,7 +89,9 @@
    "percent": 0,
    "modules_done": 0,
    "modules_total": 8,
-   "optional": true
+   "optional": true,
+   "competencies_done": 0,
+   "competencies_total": 8
   }
  ],
  "competencies_done": 0,
@@ -85,6 +102,7 @@
  "self_assessed_missions": 0,
  "verified_projects": [],
  "current_phase": "Linux and Toolchain Foundations",
+ "current_mission": "P01.M01.theory Study the theory and review required resources",
  "next_module": "P01.M01 Linux filesystem, permissions and ownership",
  "completed_competencies": []
 }

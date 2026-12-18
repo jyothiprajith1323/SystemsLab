@@ -190,11 +190,11 @@
    "competencies": [
     {
      "id": "P01.M02.c1",
-     "title": "Fluent pipeline composition"
+     "title": "Compose text-processing pipelines with grep, sed, awk and xargs"
     },
     {
      "id": "P01.M02.c2",
-     "title": "Safe shell scripting"
+     "title": "Write defensive shell scripts that pass ShellCheck"
     }
    ],
    "acceptance_criteria": [
@@ -530,7 +530,7 @@
     {
      "id": "dis",
      "role": "required",
-     "sections": "Ch.2 C Programming Language, Ch.7 Assembly bits"
+     "sections": "Ch.2 A Deeper Dive Into C (2.9.7 Compiling C to Assembly); Ch.7 64-bit x86 Assembly"
     },
     {
      "id": "csapp",
@@ -665,12 +665,12 @@
     {
      "id": "csapp",
      "role": "supplementary",
-     "sections": "Ch.7.4-7.12"
+     "sections": "Ch.7 Linking: 7.4 Relocatable Object Files to 7.12 Position-Independent Code"
     },
     {
      "id": "dis",
      "role": "supplementary",
-     "sections": "Chapters covering linking and loading (consult the table of contents)"
+     "sections": "2.9.5 C Libraries: Using, Compiling and Linking; 2.9.6 Writing and using your own C libraries"
     }
    ],
    "exercises": [
@@ -797,7 +797,7 @@
     {
      "id": "dis",
      "role": "supplementary",
-     "sections": "the GDB section of the C debugging chapter"
+     "sections": "Ch.3 C Debugging Tools: 3.1 Debugging with GDB, 3.2 GDB Commands in Detail"
     }
    ],
    "exercises": [
@@ -921,7 +921,7 @@
     {
      "id": "csapp",
      "role": "supplementary",
-     "sections": "Ch.2"
+     "sections": "Ch.2 Representing and Manipulating Information"
     }
    ],
    "exercises": [
@@ -1048,7 +1048,7 @@
     {
      "id": "dis",
      "role": "supplementary",
-     "sections": "Ch.5 Computer Architecture"
+     "sections": "Ch.5 What von Neumann Knew: Computer Architecture"
     },
     {
      "id": "csapp",
@@ -1315,7 +1315,7 @@
     {
      "id": "beej-c",
      "role": "required",
-     "sections": "File I/O chapter"
+     "sections": "Ch.9 File Input/Output"
     }
    ],
    "exercises": [

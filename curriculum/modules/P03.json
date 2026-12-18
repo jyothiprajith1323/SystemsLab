@@ -29,7 +29,7 @@
     {
      "id": "dis",
      "role": "supplementary",
-     "sections": "Ch.13 OS Services"
+     "sections": "Ch.13 The Operating System (13.1 Booting and Running, 13.2 Processes, 13.3 Virtual Memory)"
     }
    ],
    "exercises": [
@@ -156,7 +156,7 @@
     {
      "id": "ostep",
      "role": "supplementary",
-     "sections": "Persistence chapters 36-42"
+     "sections": "Ch.36 I/O Devices through Ch.42 FSCK and Journaling"
     }
    ],
    "exercises": [
@@ -188,7 +188,7 @@
    "competencies": [
     {
      "id": "P03.M02.c1",
-     "title": "Filesystem API fluency"
+     "title": "Use stat, readdir and mmap with correct error handling"
     }
    ],
    "acceptance_criteria": [
@@ -525,7 +525,7 @@
     {
      "id": "ostep",
      "role": "supplementary",
-     "sections": "Process API chapter, signals discussion"
+     "sections": "Ch.5 Process API (5.5 Process Control And Users covers signals)"
     }
    ],
    "exercises": [

@@ -24,7 +24,7 @@
     {
      "id": "rust-book",
      "role": "required",
-     "sections": "Ch.4 Understanding Ownership; Ch.10.3 Lifetimes"
+     "sections": "Ch.4 Understanding Ownership; 10.3 Validating References with Lifetimes"
     },
     {
      "id": "rustlings",
@@ -150,7 +150,7 @@
     {
      "id": "rust-book",
      "role": "required",
-     "sections": "Ch.9 Error Handling; Ch.10 Generics, Traits; Ch.17 Trait objects"
+     "sections": "Ch.9 Error Handling; Ch.10 Generic Types, Traits, and Lifetimes; 18.2 Using Trait Objects to Abstract over Shared Behavior"
     },
     {
      "id": "rustlings",
@@ -186,7 +186,7 @@
    "competencies": [
     {
      "id": "P07.M02.c1",
-     "title": "Rust abstractions"
+     "title": "Use traits, generics and Result-based error types"
     }
    ],
    "acceptance_criteria": [
@@ -276,7 +276,7 @@
     {
      "id": "rust-book",
      "role": "supplementary",
-     "sections": "Ch.20 Advanced features: Unsafe Rust"
+     "sections": "Ch.20 Advanced Features: 20.1 Unsafe Rust"
     }
    ],
    "exercises": [

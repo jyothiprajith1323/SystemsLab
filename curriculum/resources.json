@@ -80,7 +80,7 @@
   },
   {
    "id": "osdev",
-   "title": "OSDev Wiki",
+   "title": "OSDev Wiki (browser only: Cloudflare challenge blocks scripted access)",
    "url": "https://wiki.osdev.org/",
    "kind": "reference",
    "cache": "none"
@@ -101,8 +101,8 @@
   },
   {
    "id": "intel-sdm",
-   "title": "Intel 64 and IA-32 Architectures Software Developer Manuals",
-   "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html",
+   "title": "Intel 64 and IA-32 Architectures Software Developer's Manual (combined PDF)",
+   "url": "https://cdrdv2.intel.com/v1/dl/getContent/671200",
    "kind": "spec",
    "cache": "none"
   },
@@ -277,7 +277,7 @@
   {
    "id": "kernelnewbies",
    "title": "Linux Kernel Newbies",
-   "url": "https://kernelnewbies.org/",
+   "url": "https://kernelnewbies.org/FrontPage",
    "kind": "reference",
    "cache": "none"
   },

@@ -39,7 +39,7 @@
     {
      "id": "dis",
      "role": "supplementary",
-     "sections": "the networking chapter"
+     "sections": "13.4.2 Message Passing (IPC background; this book has no sockets chapter - use Beej for sockets)"
     }
    ],
    "exercises": [
@@ -293,7 +293,7 @@
     {
      "id": "beej-net",
      "role": "required",
-     "sections": "Ch.7.3 poll and select"
+     "sections": "Ch.7.2 poll(); Ch.7.3 select()"
     },
     {
      "id": "man7",
@@ -456,7 +456,7 @@
    "competencies": [
     {
      "id": "P05.M04.c1",
-     "title": "Protocol implementation"
+     "title": "Parse HTTP incrementally and apply back-pressure"
     }
    ],
    "acceptance_criteria": [

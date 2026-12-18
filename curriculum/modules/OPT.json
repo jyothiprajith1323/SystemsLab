@@ -38,7 +38,8 @@
     }
    ],
    "exercises": [
-    "Boot a kernel with your change in QEMU"
+    "Boot a kernel with your change in QEMU",
+    "Compare your patch with a similar upstream patch and explain every difference in a note"
    ],
    "challenges": [],
    "debugging_exercises": [
@@ -162,7 +163,8 @@
     }
    ],
    "exercises": [
-    "Build a tiny container runtime using namespaces and cgroups"
+    "Build a tiny container runtime using namespaces and cgroups",
+    "Use /proc and the cgroup files to show exactly which limits your runtime applied to a child process"
    ],
    "challenges": [],
    "debugging_exercises": [
@@ -406,7 +408,8 @@
     }
    ],
    "exercises": [
-    "Write a constant-folding pass on your toy IR"
+    "Write a constant-folding pass on your toy IR",
+    "Add a differential test comparing optimised and unoptimised results on randomly generated programs"
    ],
    "challenges": [],
    "debugging_exercises": [
@@ -530,7 +533,8 @@
     }
    ],
    "exercises": [
-    "Boot a bare-metal program that prints over UART in QEMU"
+    "Boot a bare-metal program that prints over UART in QEMU",
+    "Read your linker script and explain where each section of the program is placed in memory"
    ],
    "challenges": [],
    "debugging_exercises": [
@@ -649,7 +653,8 @@
     }
    ],
    "exercises": [
-    "Add fault injection to your WAL tests"
+    "Add fault injection to your WAL tests",
+    "Kill the store at random points and check that it reopens in a consistent state every time"
    ],
    "challenges": [],
    "debugging_exercises": [
@@ -768,7 +773,8 @@
     }
    ],
    "exercises": [
-    "Pass your own fault-injection suite"
+    "Pass your own fault-injection suite",
+    "Explore message reorderings in your simulator and report any invariant that breaks"
    ],
    "challenges": [],
    "debugging_exercises": [
@@ -892,7 +898,8 @@
     }
    ],
    "exercises": [
-    "Harden NetCore with a seccomp filter and test it"
+    "Harden NetCore with a seccomp filter and test it",
+    "Write a threat model for one of your projects: assets, trust boundaries, attacks and mitigations"
    ],
    "challenges": [],
    "debugging_exercises": [

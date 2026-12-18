@@ -30,7 +30,7 @@
     {
      "id": "ostep",
      "role": "required",
-     "sections": "Ch.26 Concurrency: An Introduction; Ch.27 Thread API"
+     "sections": "Ch.26 Concurrency and Threads; Ch.27 Thread API"
     },
     {
      "id": "tsan",
@@ -194,7 +194,7 @@
    "competencies": [
     {
      "id": "P04.M02.c1",
-     "title": "Locking discipline"
+     "title": "Protect invariants with mutexes and condition variables"
     }
    ],
    "acceptance_criteria": [
@@ -289,7 +289,7 @@
     {
      "id": "intel-sdm",
      "role": "advanced",
-     "sections": "Vol.3A Ch.9 Memory ordering"
+     "sections": "Vol.3A Ch.11 Multiple-Processor Management, 11.2 Memory Ordering (order no. 325462-093US; chapter numbers shift between editions)"
     }
    ],
    "exercises": [
@@ -406,12 +406,12 @@
     {
      "id": "ostep",
      "role": "required",
-     "sections": "Ch.32 Common Concurrency Problems"
+     "sections": "Ch.32 Concurrency Bugs"
     },
     {
      "id": "drepper",
      "role": "supplementary",
-     "sections": "Section 6.4.2 cache coherence"
+     "sections": "Section 3.3.4 Multi-Processor Support (MESI cache coherency)"
     }
    ],
    "exercises": [
@@ -442,7 +442,7 @@
    "competencies": [
     {
      "id": "P04.M04.c1",
-     "title": "Concurrency failure modes"
+     "title": "Detect and prevent deadlock and false sharing"
     }
    ],
    "acceptance_criteria": [
@@ -565,7 +565,7 @@
    "competencies": [
     {
      "id": "P04.M05.c1",
-     "title": "Concurrent system building blocks"
+     "title": "Build a bounded queue and worker pool with clean shutdown"
     }
    ],
    "acceptance_criteria": [
