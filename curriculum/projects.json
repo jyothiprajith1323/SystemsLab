@@ -1,0 +1,299 @@
+{
+ "schema_version": 1,
+ "projects": [
+  {
+   "id": "toolsmith",
+   "title": "Toolsmith",
+   "dir": "projects/toolsmith",
+   "milestones": [
+    {
+     "id": "mywc",
+     "title": "Implement mywc",
+     "target": "test-mywc"
+    },
+    {
+     "id": "mycat",
+     "title": "Implement mycat",
+     "target": "test-mycat"
+    },
+    {
+     "id": "headtail",
+     "title": "Implement myhead and mytail",
+     "target": "test-headtail"
+    },
+    {
+     "id": "mycp",
+     "title": "Implement mycp",
+     "target": "test-mycp"
+    },
+    {
+     "id": "myod",
+     "title": "Implement myod",
+     "target": "test-myod"
+    },
+    {
+     "id": "sanitize",
+     "title": "Sanitizer-clean build",
+     "target": "test-sanitize"
+    }
+   ]
+  },
+  {
+   "id": "memlab",
+   "title": "MemLab",
+   "dir": "projects/memlab",
+   "milestones": [
+    {
+     "id": "dynarray",
+     "title": "Dynamic array",
+     "target": "test-dynarray"
+    },
+    {
+     "id": "strbuilder",
+     "title": "String builder",
+     "target": "test-strbuilder"
+    },
+    {
+     "id": "list",
+     "title": "Linked list",
+     "target": "test-list"
+    },
+    {
+     "id": "hashtable",
+     "title": "Hash table",
+     "target": "test-hashtable"
+    },
+    {
+     "id": "ringbuf",
+     "title": "Ring buffer",
+     "target": "test-ringbuf"
+    },
+    {
+     "id": "arena",
+     "title": "Arena allocator",
+     "target": "test-arena"
+    },
+    {
+     "id": "allocator",
+     "title": "General-purpose allocator",
+     "target": "test-allocator"
+    },
+    {
+     "id": "failinject",
+     "title": "Allocation failure injection",
+     "target": "test-failinject"
+    },
+    {
+     "id": "sanitize",
+     "title": "Sanitizer-clean",
+     "target": "test-sanitize"
+    },
+    {
+     "id": "report",
+     "title": "Benchmark and fragmentation report",
+     "target": null
+    }
+   ]
+  },
+  {
+   "id": "minish",
+   "title": "MiniSH",
+   "dir": "projects/minish",
+   "milestones": [
+    {
+     "id": "exec",
+     "title": "Parse and execute simple commands",
+     "target": "test-exec"
+    },
+    {
+     "id": "redirect",
+     "title": "Redirection",
+     "target": "test-redirect"
+    },
+    {
+     "id": "pipeline",
+     "title": "Pipelines",
+     "target": "test-pipeline"
+    },
+    {
+     "id": "background",
+     "title": "Background execution",
+     "target": "test-background"
+    },
+    {
+     "id": "signals",
+     "title": "Signal handling",
+     "target": "test-signals"
+    },
+    {
+     "id": "jobcontrol",
+     "title": "Job control",
+     "target": "test-jobcontrol"
+    },
+    {
+     "id": "leaks",
+     "title": "No fd leaks or zombies",
+     "target": "test-leaks"
+    }
+   ]
+  },
+  {
+   "id": "threadforge",
+   "title": "ThreadForge",
+   "dir": "projects/threadforge",
+   "milestones": [
+    {
+     "id": "queue",
+     "title": "Bounded queue",
+     "target": "test-queue"
+    },
+    {
+     "id": "pool",
+     "title": "Thread pool",
+     "target": "test-pool"
+    },
+    {
+     "id": "shutdown",
+     "title": "Graceful shutdown",
+     "target": "test-shutdown"
+    },
+    {
+     "id": "fileproc",
+     "title": "Parallel file processing",
+     "target": "test-fileproc"
+    },
+    {
+     "id": "tsan",
+     "title": "ThreadSanitizer clean",
+     "target": "test-tsan"
+    },
+    {
+     "id": "scaling",
+     "title": "Scaling report",
+     "target": null
+    }
+   ]
+  },
+  {
+   "id": "netcore",
+   "title": "NetCore",
+   "dir": "projects/netcore",
+   "milestones": [
+    {
+     "id": "accept",
+     "title": "Event loop and accept",
+     "target": "test-accept"
+    },
+    {
+     "id": "parse",
+     "title": "Incremental HTTP parser",
+     "target": "test-parse"
+    },
+    {
+     "id": "static",
+     "title": "Static file serving",
+     "target": "test-static"
+    },
+    {
+     "id": "keepalive",
+     "title": "Keep-alive",
+     "target": "test-keepalive"
+    },
+    {
+     "id": "slow",
+     "title": "Slow-client handling",
+     "target": "test-slow"
+    },
+    {
+     "id": "exhaust",
+     "title": "Connection exhaustion",
+     "target": "test-exhaust"
+    },
+    {
+     "id": "report",
+     "title": "Throughput report",
+     "target": null
+    }
+   ]
+  },
+  {
+   "id": "kernellab",
+   "title": "KernelLab",
+   "dir": "projects/kernellab",
+   "milestones": [
+    {
+     "id": "boot",
+     "title": "Build and boot xv6 in QEMU",
+     "target": "boot"
+    },
+    {
+     "id": "syscall",
+     "title": "System call lab",
+     "target": "grade-syscall"
+    },
+    {
+     "id": "pgtbl",
+     "title": "Page tables lab",
+     "target": "grade-pgtbl"
+    },
+    {
+     "id": "traps",
+     "title": "Traps lab",
+     "target": "grade-traps"
+    },
+    {
+     "id": "cow",
+     "title": "Copy-on-write lab",
+     "target": "grade-cow"
+    },
+    {
+     "id": "lock",
+     "title": "Locking lab",
+     "target": "grade-lock"
+    },
+    {
+     "id": "fs",
+     "title": "File system lab",
+     "target": "grade-fs"
+    }
+   ]
+  },
+  {
+   "id": "sysscope",
+   "title": "SysScope",
+   "dir": "projects/sysscope",
+   "milestones": [
+    {
+     "id": "procparse",
+     "title": "Robust /proc parsing",
+     "target": "test-procparse"
+    },
+    {
+     "id": "cpumem",
+     "title": "CPU and memory metrics",
+     "target": "test-cpumem"
+    },
+    {
+     "id": "proctree",
+     "title": "Process tree",
+     "target": "test-proctree"
+    },
+    {
+     "id": "fdscan",
+     "title": "File descriptor inspection",
+     "target": "test-fdscan"
+    },
+    {
+     "id": "sockets",
+     "title": "Socket inspection",
+     "target": "test-sockets"
+    },
+    {
+     "id": "validate",
+     "title": "Validation report vs standard tools",
+     "target": null
+    }
+   ]
+  }
+ ]
+}

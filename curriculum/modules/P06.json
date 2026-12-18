@@ -1,0 +1,1001 @@
+{
+ "schema_version": 1,
+ "modules": [
+  {
+   "id": "P06.M01",
+   "title": "CPU architecture, registers and instruction sets",
+   "phase": "P06",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 3,
+   "prerequisites": [
+    "P01.M09",
+    "P02.M03"
+   ],
+   "objectives": [
+    "Describe registers, flags, instruction encoding and addressing modes",
+    "Compare CISC (x86-64) and RISC (RISC-V) designs",
+    "Read a datasheet-style ISA description"
+   ],
+   "theory": [
+    "Instruction set architecture vs microarchitecture",
+    "Privileged vs unprivileged ISA"
+   ],
+   "resources": [
+    {
+     "id": "riscv",
+     "role": "required",
+     "sections": "Unprivileged ISA, Chapters 1-2 and RV32I/RV64I base"
+    },
+    {
+     "id": "intel-sdm",
+     "role": "supplementary",
+     "sections": "Vol.1 Ch.3 Basic execution environment"
+    },
+    {
+     "id": "n2t",
+     "role": "supplementary",
+     "sections": "Part II assembler/VM if desired"
+    }
+   ],
+   "exercises": [
+    "Hand-assemble five RISC-V instructions into binary",
+    "Decode five x86-64 instructions with objdump -d and a reference"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain a miscompile caused by wrong flag/register assumptions"
+   ],
+   "misconceptions": [
+    "'All CPUs are x86'",
+    "'Assembly is just machine code with names' (macros, pseudo-instructions)"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P06.M01.q1",
+     "question": "What does RISC-V x0 do?"
+    },
+    {
+     "id": "P06.M01.q2",
+     "question": "What is a calling convention for?"
+    },
+    {
+     "id": "P06.M01.q3",
+     "question": "Why variable-length x86 encoding?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P06.M01.c1",
+     "title": "ISA fluency"
+    }
+   ],
+   "acceptance_criteria": [
+    "Hand encodings verified with an assembler",
+    "Comparison table written",
+    "Decoded instructions annotated"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P06.M01.theory",
+     "P06.M01.practice",
+     "P06.M01.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P06.M02",
+   "missions": [
+    {
+     "id": "P06.M01.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P06.M01.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P06.M01.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P06.M02",
+   "title": "x86-64 and RISC-V assembly, calling conventions and ABI",
+   "phase": "P06",
+   "difficulty": 4,
+   "optional": false,
+   "weight": 4,
+   "prerequisites": [
+    "P06.M01"
+   ],
+   "objectives": [
+    "Write and read small assembly programs on both ISAs",
+    "Follow the System V AMD64 and RISC-V calling conventions",
+    "Link assembly with C"
+   ],
+   "theory": [
+    "Stack frames and calling conventions",
+    "Syscalls from assembly"
+   ],
+   "resources": [
+    {
+     "id": "csapp",
+     "role": "required",
+     "sections": "Ch.3 Machine-Level Representation of Programs"
+    },
+    {
+     "id": "riscv",
+     "role": "required",
+     "sections": "Calling convention document"
+    },
+    {
+     "id": "godbolt",
+     "role": "supplementary",
+     "sections": "Compare -O0/-O2 and both ISAs"
+    }
+   ],
+   "exercises": [
+    "Write hello and a string-length function in NASM and in RISC-V assembly (qemu-riscv64 user mode)",
+    "Call an assembly function from C and vice versa"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Find a stack-alignment crash in a hand-written function"
+   ],
+   "misconceptions": [
+    "'The compiler always follows the textbook prologue'",
+    "'Callee-saved means the callee cannot touch it'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P06.M02.q1",
+     "question": "Which registers carry arguments on x86-64 SysV?"
+    },
+    {
+     "id": "P06.M02.q2",
+     "question": "Who restores callee-saved registers?"
+    },
+    {
+     "id": "P06.M02.q3",
+     "question": "What alignment is required at a call?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P06.M02.c1",
+     "title": "Assembly programming"
+    }
+   ],
+   "acceptance_criteria": [
+    "Both assembly programs run and are tested",
+    "Interop with C verified",
+    "Alignment bug explained"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P06.M02.theory",
+     "P06.M02.practice",
+     "P06.M02.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P06.M03",
+   "missions": [
+    {
+     "id": "P06.M02.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P06.M02.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P06.M02.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P06.M03",
+   "title": "Interrupts, exceptions, traps and privilege levels",
+   "phase": "P06",
+   "difficulty": 4,
+   "optional": false,
+   "weight": 4,
+   "prerequisites": [
+    "P06.M02",
+    "P03.M01"
+   ],
+   "objectives": [
+    "Explain traps, interrupts and exceptions and how privilege changes",
+    "Describe the RISC-V trap mechanism (stvec, scause, sepc)",
+    "Trace a system call from user mode to kernel and back"
+   ],
+   "theory": [
+    "Privilege modes",
+    "Trap entry and return"
+   ],
+   "resources": [
+    {
+     "id": "mit6181",
+     "role": "required",
+     "sections": "Lecture notes on traps; xv6 book Ch.4 Traps and system calls"
+    },
+    {
+     "id": "xv6",
+     "role": "required",
+     "sections": "kernel/trap.c, kernel/trampoline.S"
+    },
+    {
+     "id": "riscv",
+     "role": "supplementary",
+     "sections": "Privileged spec Ch.1-4"
+    }
+   ],
+   "exercises": [
+    "Trace one syscall through xv6 with gdb on qemu",
+    "Draw the full trap path diagram yourself"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain why a bad trap vector hangs the machine"
+   ],
+   "misconceptions": [
+    "'The kernel is a process'",
+    "'Interrupts and exceptions are the same thing'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P06.M03.q1",
+     "question": "What does sret restore?"
+    },
+    {
+     "id": "P06.M03.q2",
+     "question": "Why does the trampoline exist?"
+    },
+    {
+     "id": "P06.M03.q3",
+     "question": "How are interrupts masked?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P06.M03.c1",
+     "title": "Trap mechanisms"
+    }
+   ],
+   "acceptance_criteria": [
+    "Trace recorded with annotated registers",
+    "Diagram created from memory",
+    "Explanations written"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P06.M03.theory",
+     "P06.M03.practice",
+     "P06.M03.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P06.M04",
+   "missions": [
+    {
+     "id": "P06.M03.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P06.M03.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P06.M03.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P06.M04",
+   "title": "Virtual memory, page tables and the TLB",
+   "phase": "P06",
+   "difficulty": 5,
+   "optional": false,
+   "weight": 5,
+   "prerequisites": [
+    "P06.M03",
+    "P02.M04"
+   ],
+   "objectives": [
+    "Walk Sv39 page tables by hand",
+    "Explain TLB behaviour and shootdown",
+    "Describe copy-on-write and demand paging"
+   ],
+   "theory": [
+    "Address translation",
+    "Page faults as a mechanism"
+   ],
+   "resources": [
+    {
+     "id": "ostep",
+     "role": "required",
+     "sections": "Ch.13-23 Virtualization: memory"
+    },
+    {
+     "id": "mit6181",
+     "role": "required",
+     "sections": "Page tables lecture and lab"
+    },
+    {
+     "id": "riscv",
+     "role": "supplementary",
+     "sections": "Privileged spec: Sv39"
+    }
+   ],
+   "exercises": [
+    "Translate 10 virtual addresses to physical by hand with a given page table",
+    "Implement a software page-table walk in C"
+   ],
+   "challenges": [
+    "C013"
+   ],
+   "debugging_exercises": [
+    "Find why a mapping is missing: trace the walk"
+   ],
+   "misconceptions": [
+    "'The TLB caches page table entries only'",
+    "'A page fault is always an error'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P06.M04.q1",
+     "question": "How many levels in Sv39 and why?"
+    },
+    {
+     "id": "P06.M04.q2",
+     "question": "What does the U bit control?"
+    },
+    {
+     "id": "P06.M04.q3",
+     "question": "When must the TLB be flushed?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P06.M04.c1",
+     "title": "Virtual memory"
+    }
+   ],
+   "acceptance_criteria": [
+    "Challenge C013 passes",
+    "Hand translations verified",
+    "COW described step by step"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P06.M04.practice"
+    ],
+    "self_assessed_missions": [
+     "P06.M04.theory",
+     "P06.M04.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": null,
+   "next": "P06.M05",
+   "missions": [
+    {
+     "id": "P06.M04.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P06.M04.practice",
+     "kind": "practice",
+     "title": "Pass the module challenges: C013",
+     "done_when": [
+      "Every listed challenge's `make test` passes",
+      "Decomposition or debugging notes recorded where the challenge asks for them"
+     ],
+     "verify": {
+      "type": "challenges",
+      "ids": [
+       "C013"
+      ]
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P06.M04.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P06.M05",
+   "title": "Kernel scheduling and synchronization",
+   "phase": "P06",
+   "difficulty": 4,
+   "optional": false,
+   "weight": 4,
+   "prerequisites": [
+    "P06.M03",
+    "P04.M02"
+   ],
+   "objectives": [
+    "Describe scheduling policies and context switch mechanics",
+    "Explain kernel locking: spinlocks, sleep locks, interrupt masking",
+    "Compare xv6 scheduling with Linux CFS/EEVDF at overview level"
+   ],
+   "theory": [
+    "Scheduler design",
+    "Kernel concurrency"
+   ],
+   "resources": [
+    {
+     "id": "ostep",
+     "role": "required",
+     "sections": "Ch.7-10 CPU scheduling; Ch.26-32"
+    },
+    {
+     "id": "mit6181",
+     "role": "required",
+     "sections": "Scheduling and locking lectures"
+    },
+    {
+     "id": "kdocs",
+     "role": "advanced",
+     "sections": "scheduler documentation"
+    }
+   ],
+   "exercises": [
+    "Trace swtch in xv6 and annotate saved registers",
+    "Optional extension after the labs: implement a different scheduling policy in xv6"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain a deadlock between two spinlocks in a kernel"
+   ],
+   "misconceptions": [
+    "'Spinlocks are fine anywhere'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P06.M05.q1",
+     "question": "Why disable interrupts while holding a spinlock?"
+    },
+    {
+     "id": "P06.M05.q2",
+     "question": "What does swtch save?"
+    },
+    {
+     "id": "P06.M05.q3",
+     "question": "What is priority inversion?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P06.M05.c1",
+     "title": "Kernel scheduling and locking"
+    }
+   ],
+   "acceptance_criteria": [
+    "Context switch annotated",
+    "Written scheduler comparison",
+    "Lock-ordering rules stated"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P06.M05.theory",
+     "P06.M05.practice",
+     "P06.M05.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P06.M06",
+   "missions": [
+    {
+     "id": "P06.M05.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P06.M05.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P06.M05.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P06.M06",
+   "title": "Filesystems, device drivers and bootloaders",
+   "phase": "P06",
+   "difficulty": 5,
+   "optional": false,
+   "weight": 5,
+   "prerequisites": [
+    "P06.M04",
+    "P03.M02"
+   ],
+   "objectives": [
+    "Explain on-disk layout, journaling/logging and the buffer cache",
+    "Describe how a driver interacts with a device (MMIO, interrupts)",
+    "Follow the boot chain from firmware to kernel"
+   ],
+   "theory": [
+    "Filesystem layers",
+    "Boot process"
+   ],
+   "resources": [
+    {
+     "id": "ostep",
+     "role": "required",
+     "sections": "Ch.39-44 Filesystems"
+    },
+    {
+     "id": "mit6181",
+     "role": "required",
+     "sections": "File system lectures; xv6 book Ch.8"
+    },
+    {
+     "id": "osdev",
+     "role": "supplementary",
+     "sections": "Bootloader and driver pages"
+    },
+    {
+     "id": "ldd3",
+     "role": "advanced",
+     "sections": "Ch.1-3"
+    }
+   ],
+   "exercises": [
+    "Read xv6's log.c and explain crash recovery",
+    "Trace a read from syscall to virtio disk"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain a filesystem corruption scenario and which mechanism prevents it"
+   ],
+   "misconceptions": [
+    "'A filesystem is just files in a directory'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P06.M06.q1",
+     "question": "What problem does the log solve?"
+    },
+    {
+     "id": "P06.M06.q2",
+     "question": "How does the kernel learn a disk request finished?"
+    },
+    {
+     "id": "P06.M06.q3",
+     "question": "What does the bootloader hand to the kernel?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P06.M06.c1",
+     "title": "Storage and boot internals"
+    }
+   ],
+   "acceptance_criteria": [
+    "Write-ahead logging explained",
+    "Read path traced",
+    "Boot chain diagram drawn"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P06.M06.theory",
+     "P06.M06.practice",
+     "P06.M06.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P06.M07",
+   "missions": [
+    {
+     "id": "P06.M06.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P06.M06.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P06.M06.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P06.M07",
+   "title": "Project: KernelLab (xv6 on QEMU)",
+   "phase": "P06",
+   "difficulty": 5,
+   "optional": false,
+   "weight": 6,
+   "prerequisites": [
+    "P06.M04",
+    "P06.M05",
+    "P06.M06"
+   ],
+   "objectives": [
+    "Build, boot and debug xv6-riscv on QEMU",
+    "Complete structured MIT 6.1810 labs: system calls, page tables, traps, copy-on-write, locking, file system",
+    "Keep solutions private where course policy requires"
+   ],
+   "theory": [
+    "Kernel development workflow",
+    "Debugging a kernel with gdb-multiarch"
+   ],
+   "resources": [
+    {
+     "id": "mit6181",
+     "role": "required",
+     "sections": "Labs page (verify current lab list)"
+    },
+    {
+     "id": "xv6",
+     "role": "required",
+     "sections": "Source tree"
+    },
+    {
+     "id": "osdev",
+     "role": "supplementary",
+     "sections": "Reference"
+    }
+   ],
+   "exercises": [
+    "Work labs in the order listed in projects/kernellab/LABS.md",
+    "Use gdb-multiarch against qemu -s -S"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Debug a deliberate kernel panic to its root cause"
+   ],
+   "misconceptions": [
+    "'Publishing solutions is fine' (check course policy first)"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P06.M07.q1",
+     "question": "How do you attach gdb to qemu?"
+    },
+    {
+     "id": "P06.M07.q2",
+     "question": "How do you test a kernel change?"
+    },
+    {
+     "id": "P06.M07.q3",
+     "question": "What invariants does your COW design maintain?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P06.M07.c1",
+     "title": "Kernel engineering"
+    }
+   ],
+   "acceptance_criteria": [
+    "xv6 boots and runs user tests",
+    "Each completed lab passes its own grading script",
+    "Course policy on publishing respected"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P06.M07.boot",
+     "P06.M07.syscall",
+     "P06.M07.pgtbl",
+     "P06.M07.traps",
+     "P06.M07.cow",
+     "P06.M07.lock",
+     "P06.M07.fs"
+    ],
+    "self_assessed_missions": [
+     "P06.M07.theory",
+     "P06.M07.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": "kernellab",
+   "next": "P07.M01",
+   "missions": [
+    {
+     "id": "P06.M07.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P06.M07.boot",
+     "kind": "project-milestone",
+     "title": "Build and boot xv6 in QEMU",
+     "done_when": [
+      "`make boot` passes in projects/kernellab",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/kernellab",
+      "target": "boot"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P06.M07.syscall",
+     "kind": "project-milestone",
+     "title": "System call lab",
+     "done_when": [
+      "`make grade-syscall` passes in projects/kernellab",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/kernellab",
+      "target": "grade-syscall"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P06.M07.pgtbl",
+     "kind": "project-milestone",
+     "title": "Page tables lab",
+     "done_when": [
+      "`make grade-pgtbl` passes in projects/kernellab",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/kernellab",
+      "target": "grade-pgtbl"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P06.M07.traps",
+     "kind": "project-milestone",
+     "title": "Traps lab",
+     "done_when": [
+      "`make grade-traps` passes in projects/kernellab",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/kernellab",
+      "target": "grade-traps"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P06.M07.cow",
+     "kind": "project-milestone",
+     "title": "Copy-on-write lab",
+     "done_when": [
+      "`make grade-cow` passes in projects/kernellab",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/kernellab",
+      "target": "grade-cow"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P06.M07.lock",
+     "kind": "project-milestone",
+     "title": "Locking lab",
+     "done_when": [
+      "`make grade-lock` passes in projects/kernellab",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/kernellab",
+      "target": "grade-lock"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P06.M07.fs",
+     "kind": "project-milestone",
+     "title": "File system lab",
+     "done_when": [
+      "`make grade-fs` passes in projects/kernellab",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/kernellab",
+      "target": "grade-fs"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P06.M07.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "schema_version": 1,
+ "challenges": [
+  {
+   "id": "C001",
+   "slug": "bitops",
+   "title": "Bit operations toolkit",
+   "category": "binary analysis",
+   "difficulty": 1,
+   "module": "P01.M08",
+   "statement": "Implement popcount32, isolate_lowest_set, reverse_bits32 and is_power_of_two in bitops.c without using compiler builtins.",
+   "hints": [
+    "Think about what a single bit position contributes and how a mask selects it.",
+    "What happens to the lowest set bit when you subtract 1 from a number?",
+    "Consider processing the word in fixed-size groups of bits and combining the partial results."
+   ],
+   "acceptance_criteria": [
+    "All test cases in test_bitops.c pass",
+    "No __builtin_* functions used (checked by the Makefile)",
+    "Compiles with -Wall -Wextra -Werror"
+   ],
+   "dir": "challenges/c001-bitops"
+  },
+  {
+   "id": "C002",
+   "slug": "wordfreq",
+   "title": "Decompose: word frequency",
+   "category": "problem decomposition",
+   "difficulty": 2,
+   "module": "P01.M10",
+   "statement": "Read text from stdin and print the N most frequent words (case-insensitive), ties broken alphabetically. Spec is deliberately short: write a decomposition note listing assumptions BEFORE coding. Tests cover punctuation, empty input and very long words.",
+   "hints": [
+    "List the sub-problems (reading, tokenising, counting, ranking, output) and the data each hands to the next.",
+    "What does 'word' mean for apostrophes and hyphens? Decide, write it down, then test your decision.",
+    "Which data structure gives you counting in near-constant time, and which step needs an ordering?"
+   ],
+   "acceptance_criteria": [
+    "test.sh passes on all fixtures",
+    "Decomposition note exists in notes/ (checked manually)",
+    "Runs on a 50 MB input within the limit in the Makefile"
+   ],
+   "dir": "challenges/c002-wordfreq"
+  },
+  {
+   "id": "C003",
+   "slug": "elfinfo",
+   "title": "Inspect an ELF header",
+   "category": "binary analysis",
+   "difficulty": 3,
+   "module": "P01.M06",
+   "statement": "Write elfinfo.c that opens a file, validates the ELF magic, and prints class, endianness, type, machine, entry point and number of program headers in the format specified in README. Do not use <elf.h> structs; read the bytes yourself.",
+   "hints": [
+    "Which fixed offsets in the first 64 bytes hold each field? Consult elf(5).",
+    "How do you decide the size of an address field before reading the entry point?",
+    "Remember the byte order of the file may differ from your host."
+   ],
+   "acceptance_criteria": [
+    "Output matches readelf -h for the fixtures",
+    "Rejects non-ELF files with a clear error and nonzero exit",
+    "No <elf.h> used"
+   ],
+   "dir": "challenges/c003-elfinfo"
+  },
+  {
+   "id": "C004",
+   "slug": "ptrs",
+   "title": "Pointer drills",
+   "category": "data structures",
+   "difficulty": 2,
+   "module": "P02.M02",
+   "statement": "Implement reverse_in_place, my_strlcpy, split_words (returns array of pointers into a copy) and rotate_left on the array API described in ptrs.h.",
+   "hints": [
+    "Draw the memory before and after each operation, labelling what each pointer points to.",
+    "What invariant does a two-pointer loop maintain between its ends?",
+    "Who owns the memory returned by split_words, and how will the caller free it?"
+   ],
+   "acceptance_criteria": [
+    "All tests pass",
+    "Clean under AddressSanitizer and UBSan (make test runs them)",
+    "Ownership of every allocation is documented in ptrs.h comments"
+   ],
+   "dir": "challenges/c004-ptrs"
+  },
+  {
+   "id": "C005",
+   "slug": "leakhunt",
+   "title": "Memory bug hunt",
+   "category": "memory debugging",
+   "difficulty": 3,
+   "module": "P02.M05",
+   "statement": "inventory.c is intentionally broken (leak, heap overflow, use-after-free, uninitialised read, double free). Fix every defect without changing the public behaviour tested in test_inventory.c.",
+   "hints": [
+    "Run under AddressSanitizer first, then Valgrind; compare what each reports.",
+    "For each report, find the allocation site AND the invalid access site; the bug is usually where ownership is unclear.",
+    "After fixing one, rerun: some errors mask others."
+   ],
+   "acceptance_criteria": [
+    "make test passes with ASan+UBSan and zero leaks",
+    "Valgrind reports 0 errors and 0 bytes lost",
+    "Behavioural tests still pass"
+   ],
+   "dir": "challenges/c005-leakhunt"
+  },
+  {
+   "id": "C006",
+   "slug": "hashtable",
+   "title": "Hash table",
+   "category": "data structures",
+   "difficulty": 3,
+   "module": "P02.M06",
+   "statement": "Implement a string-keyed hash table in hashtable.c (insert, get, delete, resize) using open addressing or chaining. A collision-heavy test set is included.",
+   "hints": [
+    "Decide your collision strategy and write the invariant it maintains.",
+    "What triggers a resize, and what must be redone after one?",
+    "How will deletion interact with probing if you chose open addressing?"
+   ],
+   "acceptance_criteria": [
+    "All tests pass including the collision set",
+    "Clean under sanitizers",
+    "Average probe length reported by the test stays under the stated bound"
+   ],
+   "dir": "challenges/c006-hashtable"
+  },
+  {
+   "id": "C007",
+   "slug": "matrixperf",
+   "title": "Cache-aware speed-up",
+   "category": "performance optimization",
+   "difficulty": 3,
+   "module": "P02.M07",
+   "statement": "transpose_naive is correct but slow on large matrices. Implement transpose_fast with identical results and measurable speed-up (see README for the required ratio).",
+   "hints": [
+    "Measure first: where does the time go on large inputs, and what changes at small sizes?",
+    "What is the access stride of each loop, and how large is a cache line?",
+    "Consider processing the matrix in tiles that fit in cache."
+   ],
+   "acceptance_criteria": [
+    "Results identical to the naive version",
+    "Speed-up ratio met on this machine (test prints measured ratio)",
+    "Benchmark methodology recorded in benchmarks/"
+   ],
+   "dir": "challenges/c007-matrixperf"
+  },
+  {
+   "id": "C008",
+   "slug": "mycp",
+   "title": "Copy with syscalls",
+   "category": "Linux system calls",
+   "difficulty": 2,
+   "module": "P03.M01",
+   "statement": "Implement mycp using only open, read, write, close and fstat. It must handle short reads/writes, EINTR, large files and report errors with proper exit codes.",
+   "hints": [
+    "What can a single read or write return besides the number you asked for?",
+    "How do you know when you are done reading, and when an error happened?",
+    "Which flags and mode should the destination use, and what should happen if it exists?"
+   ],
+   "acceptance_criteria": [
+    "test.sh passes (content equality, sparse and large files, error cases)",
+    "strace shows no stdio buffering (checked in test)",
+    "No file descriptor leaks"
+   ],
+   "dir": "challenges/c008-mycp"
+  },
+  {
+   "id": "C009",
+   "slug": "pipeline",
+   "title": "Wire a pipeline",
+   "category": "Linux system calls",
+   "difficulty": 3,
+   "module": "P03.M04",
+   "statement": "Implement run_pipeline(cmds, n) that runs n commands connected by pipes and returns the last command's exit status, with no leaked descriptors or zombies.",
+   "hints": [
+    "Draw the descriptors in parent and each child; which ends must each process close?",
+    "What reaps each child, and in which order is it safe to wait?",
+    "What happens to the pipeline if one stage exits early?"
+   ],
+   "acceptance_criteria": [
+    "All tests pass",
+    "Test verifies zero leaked descriptors and zero zombies",
+    "Handles a 1-command and a 10-command pipeline"
+   ],
+   "dir": "challenges/c009-pipeline"
+  },
+  {
+   "id": "C010",
+   "slug": "racecounter",
+   "title": "Fix the race",
+   "category": "concurrency",
+   "difficulty": 3,
+   "module": "P04.M01",
+   "statement": "counter.c has a data race and a broken shutdown. Make the program deterministic and pass ThreadSanitizer without removing concurrency.",
+   "hints": [
+    "Run under ThreadSanitizer and read exactly which accesses race.",
+    "Which data is shared and what is the smallest region that must be protected?",
+    "Is the shutdown signalled and observed in a way both threads agree on?"
+   ],
+   "acceptance_criteria": [
+    "TSan reports no races",
+    "Final count is always correct over 1000 runs (test loops)",
+    "Still uses multiple threads (checked)"
+   ],
+   "dir": "challenges/c010-racecounter"
+  },
+  {
+   "id": "C011",
+   "slug": "boundedq",
+   "title": "Bounded blocking queue",
+   "category": "concurrency",
+   "difficulty": 4,
+   "module": "P04.M05",
+   "statement": "Implement a bounded multi-producer multi-consumer blocking queue with close() semantics in boundedq.c.",
+   "hints": [
+    "State the invariants: what must be true whenever the lock is released?",
+    "What conditions do producers and consumers each wait for?",
+    "How should blocked threads behave when the queue is closed?"
+   ],
+   "acceptance_criteria": [
+    "Stress test passes with no lost or duplicated items",
+    "TSan clean",
+    "close() wakes all waiters and drains correctly"
+   ],
+   "dir": "challenges/c011-boundedq"
+  },
+  {
+   "id": "C012",
+   "slug": "echosrv",
+   "title": "TCP echo server",
+   "category": "networking",
+   "difficulty": 3,
+   "module": "P05.M02",
+   "statement": "Implement a TCP echo server that handles multiple clients (your choice of architecture, justified in a note) and never loses data when clients send in small chunks.",
+   "hints": [
+    "What is the lifecycle of a listening socket and a connected socket?",
+    "Which call can block, and what does that imply for several clients?",
+    "How do you ensure all bytes are written when send returns less than requested?"
+   ],
+   "acceptance_criteria": [
+    "Test client sends chunked and large payloads and gets exact echoes",
+    "Handles client disconnects without crashing or leaking",
+    "Architecture decision recorded in notes"
+   ],
+   "dir": "challenges/c012-echosrv"
+  },
+  {
+   "id": "C013",
+   "slug": "pagewalk",
+   "title": "Sv39 page-table walk",
+   "category": "OS internals",
+   "difficulty": 4,
+   "module": "P06.M04",
+   "statement": "Implement walk(root, va) over a provided simulated physical memory array following RISC-V Sv39 rules, returning the physical address or a fault code.",
+   "hints": [
+    "How many bits of the virtual address index each level, and what is left for the offset?",
+    "What do the valid, read/write/execute bits tell you about a leaf versus an interior entry?",
+    "What should happen at an unmapped or misaligned superpage entry?"
+   ],
+   "acceptance_criteria": [
+    "All provided translations and fault cases pass",
+    "Handles 4K, 2M and 1G leaves",
+    "Clean under sanitizers"
+   ],
+   "dir": "challenges/c013-pagewalk"
+  },
+  {
+   "id": "C014",
+   "slug": "intervals",
+   "title": "Merge intervals",
+   "category": "algorithms",
+   "difficulty": 2,
+   "module": "P01.M10",
+   "statement": "Implement merge_intervals(in, n, out) returning merged intervals sorted by start. Write your decomposition note and complexity argument first.",
+   "hints": [
+    "What ordering makes overlapping intervals adjacent?",
+    "What do you need to remember while scanning?",
+    "How will touching intervals ([1,2],[2,3]) be treated? Decide and document."
+   ],
+   "acceptance_criteria": [
+    "All tests pass",
+    "Complexity argued in notes (O(n log n))",
+    "Handles empty input and n=1"
+   ],
+   "dir": "challenges/c014-intervals"
+  }
+ ]
+}

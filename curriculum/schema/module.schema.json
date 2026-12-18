@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SYSTEMS.LAB module file",
+  "type": "object",
+  "required": ["schema_version", "modules"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "modules": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/module"}}
+  },
+  "$defs": {
+    "nonEmptyStrings": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}},
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","title","phase","difficulty","optional","weight","prerequisites","objectives","theory","resources","exercises","challenges","debugging_exercises","misconceptions","knowledge_check","competencies","acceptance_criteria","verification","project","next","missions"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^(P0[1-8]|O0[1-8])\\.M[0-9]{2}$"},
+        "title": {"type": "string", "minLength": 5},
+        "phase": {"type": "string", "pattern": "^(P0[1-8]|OPT)$"},
+        "difficulty": {"type": "integer", "minimum": 1, "maximum": 5},
+        "optional": {"type": "boolean"},
+        "weight": {"type": "integer", "minimum": 0, "maximum": 10},
+        "prerequisites": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "objectives": {"$ref": "#/$defs/nonEmptyStrings"},
+        "theory": {"$ref": "#/$defs/nonEmptyStrings"},
+        "resources": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "additionalProperties": false, "required": ["id","role","sections"],
+          "properties": {"id": {"type": "string"}, "role": {"enum": ["required","supplementary","advanced"]}, "sections": {"type": "string", "minLength": 3}}}},
+        "exercises": {"$ref": "#/$defs/nonEmptyStrings"},
+        "challenges": {"type": "array", "items": {"type": "string", "pattern": "^C[0-9]{3}$"}},
+        "debugging_exercises": {"$ref": "#/$defs/nonEmptyStrings"},
+        "misconceptions": {"$ref": "#/$defs/nonEmptyStrings"},
+        "knowledge_check": {"type": "array", "minItems": 3, "items": {
+          "type": "object", "additionalProperties": false, "required": ["id","question"],
+          "properties": {"id": {"type": "string"}, "question": {"type": "string", "minLength": 10}}}},
+        "competencies": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "additionalProperties": false, "required": ["id","title"],
+          "properties": {"id": {"type": "string"}, "title": {"type": "string", "minLength": 3}}}},
+        "acceptance_criteria": {"$ref": "#/$defs/nonEmptyStrings"},
+        "verification": {"type": "object", "additionalProperties": false, "required": ["automated_missions","self_assessed_missions","method"],
+          "properties": {"automated_missions": {"type": "array", "items": {"type": "string"}}, "self_assessed_missions": {"type": "array", "items": {"type": "string"}}, "method": {"type": "string"}}},
+        "project": {"type": ["string", "null"]},
+        "next": {"type": ["string", "null"]},
+        "missions": {"type": "array", "minItems": 2, "items": {
+          "type": "object", "additionalProperties": false, "required": ["id","kind","title","done_when","verify","evidence"],
+          "properties": {
+            "id": {"type": "string"},
+            "kind": {"enum": ["theory","practice","knowledge-check","project-milestone","report"]},
+            "title": {"type": "string", "minLength": 3},
+            "done_when": {"$ref": "#/$defs/nonEmptyStrings"},
+            "evidence": {"enum": ["auto","self","file"]},
+            "verify": {"type": "object", "required": ["type"],
+              "properties": {"type": {"enum": ["self","quiz","challenges","make","file"]}}}}}}
+      }
+    }
+  }
+}

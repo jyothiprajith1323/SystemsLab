@@ -1,0 +1,90 @@
+{
+ "schema_version": 1,
+ "generated_seq": 0,
+ "overall_percent": 0,
+ "formula": "overall% = sum(weight x completed_missions/total_missions) / sum(weight) over core modules; optional modules have weight 0",
+ "phases": [
+  {
+   "id": "P01",
+   "title": "Linux and Toolchain Foundations",
+   "percent": 0,
+   "modules_done": 0,
+   "modules_total": 11,
+   "optional": false
+  },
+  {
+   "id": "P02",
+   "title": "C and Memory Engineering",
+   "percent": 0,
+   "modules_done": 0,
+   "modules_total": 10,
+   "optional": false
+  },
+  {
+   "id": "P03",
+   "title": "Unix Processes and System Calls",
+   "percent": 0,
+   "modules_done": 0,
+   "modules_total": 8,
+   "optional": false
+  },
+  {
+   "id": "P04",
+   "title": "Concurrency and Parallelism",
+   "percent": 0,
+   "modules_done": 0,
+   "modules_total": 6,
+   "optional": false
+  },
+  {
+   "id": "P05",
+   "title": "Network Systems Engineering",
+   "percent": 0,
+   "modules_done": 0,
+   "modules_total": 6,
+   "optional": false
+  },
+  {
+   "id": "P06",
+   "title": "Computer Architecture and Operating Systems",
+   "percent": 0,
+   "modules_done": 0,
+   "modules_total": 7,
+   "optional": false
+  },
+  {
+   "id": "P07",
+   "title": "Rust and Systems Observability",
+   "percent": 0,
+   "modules_done": 0,
+   "modules_total": 7,
+   "optional": false
+  },
+  {
+   "id": "P08",
+   "title": "Advanced Systems and Open-Source Engineering",
+   "percent": 0,
+   "modules_done": 0,
+   "modules_total": 8,
+   "optional": false
+  },
+  {
+   "id": "OPT",
+   "title": "Optional Specialization Branches",
+   "percent": 0,
+   "modules_done": 0,
+   "modules_total": 8,
+   "optional": true
+  }
+ ],
+ "competencies_done": 0,
+ "competencies_total": 77,
+ "modules_done": 0,
+ "modules_total": 71,
+ "auto_verified_missions": 0,
+ "self_assessed_missions": 0,
+ "verified_projects": [],
+ "current_phase": "Linux and Toolchain Foundations",
+ "next_module": "P01.M01 Linux filesystem, permissions and ownership",
+ "completed_competencies": []
+}

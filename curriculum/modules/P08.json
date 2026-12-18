@@ -1,0 +1,1007 @@
+{
+ "schema_version": 1,
+ "modules": [
+  {
+   "id": "P08.M01",
+   "title": "Advanced Linux internals and kernel source navigation",
+   "phase": "P08",
+   "difficulty": 5,
+   "optional": false,
+   "weight": 5,
+   "prerequisites": [
+    "P06.M07",
+    "P07.M05"
+   ],
+   "objectives": [
+    "Navigate the Linux source tree and trace a syscall end to end",
+    "Read kernel docs and mailing-list style patches",
+    "Explain core subsystems at a high level (mm, sched, vfs, net)"
+   ],
+   "theory": [
+    "Kernel architecture overview",
+    "Reading code at scale"
+   ],
+   "resources": [
+    {
+     "id": "kdocs",
+     "role": "required",
+     "sections": "Core API; process/ and mm/ books"
+    },
+    {
+     "id": "kernelnewbies",
+     "role": "required",
+     "sections": "FirstKernelPatch; KernelBuild"
+    },
+    {
+     "id": "linux-insides",
+     "role": "supplementary",
+     "sections": "Syscalls; Initialization"
+    },
+    {
+     "id": "r4l",
+     "role": "advanced",
+     "sections": "Rust in the kernel overview"
+    }
+   ],
+   "exercises": [
+    "Trace read(2) from entry to the VFS layer using only source browsing",
+    "Build the kernel config for QEMU (do not replace the WSL kernel)"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Find where a given sysctl is implemented"
+   ],
+   "misconceptions": [
+    "'You must know all of it to contribute'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P08.M01.q1",
+     "question": "Where does a syscall enter the kernel?"
+    },
+    {
+     "id": "P08.M01.q2",
+     "question": "What does the VFS abstract?"
+    },
+    {
+     "id": "P08.M01.q3",
+     "question": "How are patches reviewed?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P08.M01.c1",
+     "title": "Kernel code literacy"
+    }
+   ],
+   "acceptance_criteria": [
+    "Syscall trace recorded",
+    "Subsystem map written",
+    "Kernel built for QEMU only"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P08.M01.theory",
+     "P08.M01.practice",
+     "P08.M01.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P08.M02",
+   "missions": [
+    {
+     "id": "P08.M01.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P08.M01.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P08.M01.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P08.M02",
+   "title": "Distributed systems fundamentals: replication and consensus",
+   "phase": "P08",
+   "difficulty": 5,
+   "optional": false,
+   "weight": 5,
+   "prerequisites": [
+    "P05.M06",
+    "P04.M06"
+   ],
+   "objectives": [
+    "Explain failure models, replication, consistency and consensus",
+    "Understand Raft well enough to implement a simplified version",
+    "Reason about fault tolerance"
+   ],
+   "theory": [
+    "Time, ordering and failure",
+    "Replicated state machines"
+   ],
+   "resources": [
+    {
+     "id": "raft",
+     "role": "required",
+     "sections": "Whole paper, Sections 1-8"
+    },
+    {
+     "id": "mit6824",
+     "role": "required",
+     "sections": "Labs 1-3 (private solutions)"
+    },
+    {
+     "id": "gregg",
+     "role": "advanced",
+     "sections": "Latency/queueing intuition"
+    }
+   ],
+   "exercises": [
+    "Implement a toy leader election with simulated partitions",
+    "Write the safety argument for log matching in your own words"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Find the bug in a log-replication trace you are given"
+   ],
+   "misconceptions": [
+    "'Consensus gives availability under partition' (CAP)"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P08.M02.q1",
+     "question": "Why majority quorums?"
+    },
+    {
+     "id": "P08.M02.q2",
+     "question": "What does a term represent?"
+    },
+    {
+     "id": "P08.M02.q3",
+     "question": "What is linearizability?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P08.M02.c1",
+     "title": "Distributed systems reasoning"
+    }
+   ],
+   "acceptance_criteria": [
+    "Election simulation passes your tests",
+    "Safety argument written",
+    "Course policy respected on solutions"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P08.M02.theory",
+     "P08.M02.practice",
+     "P08.M02.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P08.M03",
+   "missions": [
+    {
+     "id": "P08.M02.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P08.M02.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P08.M02.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P08.M03",
+   "title": "Storage engine fundamentals",
+   "phase": "P08",
+   "difficulty": 5,
+   "optional": false,
+   "weight": 5,
+   "prerequisites": [
+    "P03.M02",
+    "P02.M06"
+   ],
+   "objectives": [
+    "Compare B-trees and LSM-trees",
+    "Implement a write-ahead log and a simple key-value store",
+    "Reason about durability and crash recovery"
+   ],
+   "theory": [
+    "Durability and fsync semantics",
+    "Indexing structures"
+   ],
+   "resources": [
+    {
+     "id": "cmu15445",
+     "role": "required",
+     "sections": "Storage and indexing lectures"
+    },
+    {
+     "id": "ostep",
+     "role": "supplementary",
+     "sections": "Ch.42 Crash Consistency"
+    }
+   ],
+   "exercises": [
+    "Implement an append-only log with checksums and crash tests",
+    "Build a memtable + SSTable toy"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain a torn-write scenario and your defence"
+   ],
+   "misconceptions": [
+    "'fsync makes data safe' (when and what)"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P08.M03.q1",
+     "question": "Why a WAL?"
+    },
+    {
+     "id": "P08.M03.q2",
+     "question": "What is write amplification?"
+    },
+    {
+     "id": "P08.M03.q3",
+     "question": "How do you recover after a crash?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P08.M03.c1",
+     "title": "Storage engineering"
+    }
+   ],
+   "acceptance_criteria": [
+    "Log recovers after kill -9 test",
+    "Compaction explained",
+    "Benchmarks recorded"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P08.M03.theory",
+     "P08.M03.practice",
+     "P08.M03.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P08.M04",
+   "missions": [
+    {
+     "id": "P08.M03.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P08.M03.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P08.M03.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P08.M04",
+   "title": "Compiler architecture and LLVM fundamentals",
+   "phase": "P08",
+   "difficulty": 5,
+   "optional": false,
+   "weight": 5,
+   "prerequisites": [
+    "P02.M06",
+    "P06.M02"
+   ],
+   "objectives": [
+    "Describe lexing, parsing, IR, optimisation and codegen",
+    "Write a small interpreter or compiler front end",
+    "Read LLVM IR and run opt/clang -S -emit-llvm"
+   ],
+   "theory": [
+    "Compiler pipeline",
+    "SSA form"
+   ],
+   "resources": [
+    {
+     "id": "craftinginterp",
+     "role": "required",
+     "sections": "Parts I-II"
+    },
+    {
+     "id": "llvm-tut",
+     "role": "supplementary",
+     "sections": "Kaleidoscope chapters 1-3"
+    },
+    {
+     "id": "godbolt",
+     "role": "supplementary",
+     "sections": "LLVM IR view"
+    }
+   ],
+   "exercises": [
+    "Implement a tokenizer and recursive-descent parser for a small language",
+    "Compile a C function to LLVM IR and annotate it"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain why an optimisation pass changed behaviour"
+   ],
+   "misconceptions": [
+    "'Compilers are magic'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P08.M04.q1",
+     "question": "What is SSA?"
+    },
+    {
+     "id": "P08.M04.q2",
+     "question": "What does mem2reg do?"
+    },
+    {
+     "id": "P08.M04.q3",
+     "question": "How does the front end report errors?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P08.M04.c1",
+     "title": "Compiler literacy"
+    }
+   ],
+   "acceptance_criteria": [
+    "Parser passes your own tests",
+    "IR annotated",
+    "Pipeline diagram drawn"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P08.M04.theory",
+     "P08.M04.practice",
+     "P08.M04.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P08.M05",
+   "missions": [
+    {
+     "id": "P08.M04.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P08.M04.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P08.M04.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P08.M05",
+   "title": "Secure systems engineering",
+   "phase": "P08",
+   "difficulty": 5,
+   "optional": false,
+   "weight": 5,
+   "prerequisites": [
+    "P05.M05",
+    "P02.M08"
+   ],
+   "objectives": [
+    "Apply threat modelling and least privilege",
+    "Use seccomp, capabilities and sandboxing concepts",
+    "Find memory-safety and logic vulnerabilities in small programs"
+   ],
+   "theory": [
+    "Attack surface reduction",
+    "Sandboxing primitives"
+   ],
+   "resources": [
+    {
+     "id": "man7",
+     "role": "required",
+     "sections": "seccomp(2), capabilities(7), namespaces(7)"
+    },
+    {
+     "id": "kdocs",
+     "role": "supplementary",
+     "sections": "Security documentation"
+    },
+    {
+     "id": "oss-guides",
+     "role": "supplementary",
+     "sections": "Security best practices guide"
+    }
+   ],
+   "exercises": [
+    "Add a seccomp filter to one of your tools and test that forbidden calls fail",
+    "Write a threat model for SysScope or NetCore"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Exploit and then fix a provided vulnerable program in your own sandbox (educational)"
+   ],
+   "misconceptions": [
+    "'Security is a feature you add later'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P08.M05.q1",
+     "question": "What is least privilege?"
+    },
+    {
+     "id": "P08.M05.q2",
+     "question": "How does seccomp-bpf restrict a process?"
+    },
+    {
+     "id": "P08.M05.q3",
+     "question": "What does ASLR mitigate?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P08.M05.c1",
+     "title": "Defensive systems design"
+    }
+   ],
+   "acceptance_criteria": [
+    "Filter blocks a forbidden syscall in test",
+    "Threat model written",
+    "Hardening checklist applied"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P08.M05.theory",
+     "P08.M05.practice",
+     "P08.M05.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P08.M06",
+   "missions": [
+    {
+     "id": "P08.M05.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P08.M05.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P08.M05.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P08.M06",
+   "title": "Performance optimization and production debugging",
+   "phase": "P08",
+   "difficulty": 5,
+   "optional": false,
+   "weight": 5,
+   "prerequisites": [
+    "P07.M06",
+    "P08.M01"
+   ],
+   "objectives": [
+    "Run a disciplined optimisation loop: measure, hypothesise, change, verify",
+    "Debug production-style failures with logs, traces and cores",
+    "Write a useful postmortem"
+   ],
+   "theory": [
+    "Performance methodology",
+    "Postmortems"
+   ],
+   "resources": [
+    {
+     "id": "gregg",
+     "role": "required",
+     "sections": "Methodology; Systems Performance resources"
+    },
+    {
+     "id": "gdb",
+     "role": "supplementary",
+     "sections": "Core files"
+    },
+    {
+     "id": "flamegraph",
+     "role": "supplementary",
+     "sections": "Flame graphs"
+    }
+   ],
+   "exercises": [
+    "Optimise a benchmark by 2x with a written before/after",
+    "Write a blameless postmortem for a bug you introduced and fixed"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Triage a failure from only a log and a core file"
+   ],
+   "misconceptions": [
+    "'Optimise everything'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P08.M06.q1",
+     "question": "What is the first thing to measure?"
+    },
+    {
+     "id": "P08.M06.q2",
+     "question": "How do you know a change helped?"
+    },
+    {
+     "id": "P08.M06.q3",
+     "question": "What belongs in a postmortem?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P08.M06.c1",
+     "title": "Production engineering"
+    }
+   ],
+   "acceptance_criteria": [
+    "Optimisation report with variance",
+    "Postmortem written",
+    "Core triage demonstrated"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P08.M06.theory",
+     "P08.M06.practice",
+     "P08.M06.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P08.M07",
+   "missions": [
+    {
+     "id": "P08.M06.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P08.M06.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P08.M06.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P08.M07",
+   "title": "Open-source contribution and technical writing",
+   "phase": "P08",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 3,
+   "prerequisites": [
+    "P01.M03"
+   ],
+   "objectives": [
+    "Read contribution guides, find good first issues and submit a clean patch",
+    "Write clear technical documentation and commit messages",
+    "Review code constructively"
+   ],
+   "theory": [
+    "Open-source workflows",
+    "Technical writing"
+   ],
+   "resources": [
+    {
+     "id": "oss-guides",
+     "role": "required",
+     "sections": "How to Contribute; Finding Users; Best Practices"
+    },
+    {
+     "id": "progit",
+     "role": "supplementary",
+     "sections": "Ch.5 Distributed Git"
+    }
+   ],
+   "exercises": [
+    "Submit one documentation or small bug-fix contribution to a real project",
+    "Write a design doc for one of your projects"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Rebase a contribution after maintainer feedback"
+   ],
+   "misconceptions": [
+    "'Only big features count'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P08.M07.q1",
+     "question": "What makes a good commit message?"
+    },
+    {
+     "id": "P08.M07.q2",
+     "question": "How do you respond to review?"
+    },
+    {
+     "id": "P08.M07.q3",
+     "question": "What is a CLA/DCO?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P08.M07.c1",
+     "title": "Open-source engineering"
+    }
+   ],
+   "acceptance_criteria": [
+    "Real contribution link recorded (verified by you, not fabricated)",
+    "Design doc written",
+    "Review feedback handled"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P08.M07.theory",
+     "P08.M07.practice",
+     "P08.M07.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P08.M08",
+   "missions": [
+    {
+     "id": "P08.M07.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P08.M07.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P08.M07.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P08.M08",
+   "title": "Systems engineering interview preparation",
+   "phase": "P08",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 3,
+   "prerequisites": [
+    "P08.M06",
+    "P01.M10"
+   ],
+   "objectives": [
+    "Practise algorithms, systems design and low-level questions",
+    "Explain your projects clearly with evidence",
+    "Run mock interviews with peers"
+   ],
+   "theory": [
+    "Interview structure",
+    "Communicating trade-offs"
+   ],
+   "resources": [
+    {
+     "id": "interview-hb",
+     "role": "required",
+     "sections": "Whole handbook"
+    },
+    {
+     "id": "algo-erickson",
+     "role": "supplementary",
+     "sections": "Practice problems"
+    },
+    {
+     "id": "cp-algo",
+     "role": "supplementary",
+     "sections": "Techniques"
+    }
+   ],
+   "exercises": [
+    "Write a one-page walkthrough for each completed project",
+    "Practise 20 problems with decomposition notes"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain a past bug clearly in 5 minutes"
+   ],
+   "misconceptions": [
+    "'Memorise solutions'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P08.M08.q1",
+     "question": "How do you structure an answer to an ambiguous question?"
+    },
+    {
+     "id": "P08.M08.q2",
+     "question": "What does your project teach about trade-offs?"
+    },
+    {
+     "id": "P08.M08.q3",
+     "question": "How do you handle not knowing?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P08.M08.c1",
+     "title": "Interview readiness"
+    }
+   ],
+   "acceptance_criteria": [
+    "Project walkthroughs written",
+    "Practice log with notes",
+    "Mock interview completed"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P08.M08.theory",
+     "P08.M08.practice",
+     "P08.M08.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": null,
+   "missions": [
+    {
+     "id": "P08.M08.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P08.M08.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P08.M08.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  }
+ ]
+}

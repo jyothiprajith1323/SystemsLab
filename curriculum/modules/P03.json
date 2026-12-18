@@ -1,0 +1,1083 @@
+{
+ "schema_version": 1,
+ "modules": [
+  {
+   "id": "P03.M01",
+   "title": "System calls and file descriptors",
+   "phase": "P03",
+   "difficulty": 2,
+   "optional": false,
+   "weight": 2,
+   "prerequisites": [
+    "P02.M04"
+   ],
+   "objectives": [
+    "Explain the user/kernel boundary and how a syscall executes",
+    "Use open/read/write/close/lseek/dup2 and handle short reads/writes",
+    "Trace syscalls with strace"
+   ],
+   "theory": [
+    "Syscall ABI",
+    "File descriptor table vs open file description"
+   ],
+   "resources": [
+    {
+     "id": "man7",
+     "role": "required",
+     "sections": "syscalls(2), open(2), read(2), write(2), dup(2)"
+    },
+    {
+     "id": "dis",
+     "role": "supplementary",
+     "sections": "Ch.13 OS Services"
+    }
+   ],
+   "exercises": [
+    "Trace a program with strace and explain 10 lines",
+    "Implement cat using only syscalls"
+   ],
+   "challenges": [
+    "C008"
+   ],
+   "debugging_exercises": [
+    "Find the descriptor leak that exhausts a server after hours"
+   ],
+   "misconceptions": [
+    "'read returns the number asked' (short reads)",
+    "'close cannot fail'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P03.M01.q1",
+     "question": "What shares offset after dup()?"
+    },
+    {
+     "id": "P03.M01.q2",
+     "question": "How can write return less than requested?"
+    },
+    {
+     "id": "P03.M01.q3",
+     "question": "What does O_CLOEXEC prevent?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P03.M01.c1",
+     "title": "Syscall-level I/O"
+    }
+   ],
+   "acceptance_criteria": [
+    "Challenge C008 passes",
+    "strace annotations recorded",
+    "No descriptor leaks"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P03.M01.practice"
+    ],
+    "self_assessed_missions": [
+     "P03.M01.theory",
+     "P03.M01.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": null,
+   "next": "P03.M02",
+   "missions": [
+    {
+     "id": "P03.M01.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P03.M01.practice",
+     "kind": "practice",
+     "title": "Pass the module challenges: C008",
+     "done_when": [
+      "Every listed challenge's `make test` passes",
+      "Decomposition or debugging notes recorded where the challenge asks for them"
+     ],
+     "verify": {
+      "type": "challenges",
+      "ids": [
+       "C008"
+      ]
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P03.M01.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P03.M02",
+   "title": "File I/O, directories and memory mapping",
+   "phase": "P03",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 3,
+   "prerequisites": [
+    "P03.M01"
+   ],
+   "objectives": [
+    "Use stat, readdir, mmap, and file locking",
+    "Compare read/write with mmap for different access patterns",
+    "Handle errors, EINTR and partial results"
+   ],
+   "theory": [
+    "Page cache and mmap",
+    "Atomic file updates via rename"
+   ],
+   "resources": [
+    {
+     "id": "man7",
+     "role": "required",
+     "sections": "mmap(2), stat(2), readdir(3), rename(2)"
+    },
+    {
+     "id": "ostep",
+     "role": "supplementary",
+     "sections": "Persistence chapters 36-42"
+    }
+   ],
+   "exercises": [
+    "Copy a file with mmap and with read/write, measure both",
+    "Write a crash-safe config updater using write-temp-then-rename"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain why data survived (or not) a simulated crash"
+   ],
+   "misconceptions": [
+    "'mmap is always faster'",
+    "'rename is not atomic'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P03.M02.q1",
+     "question": "Why fsync the directory too?"
+    },
+    {
+     "id": "P03.M02.q2",
+     "question": "What happens when a mapped file is truncated?"
+    },
+    {
+     "id": "P03.M02.q3",
+     "question": "How does the page cache affect benchmarks?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P03.M02.c1",
+     "title": "Filesystem API fluency"
+    }
+   ],
+   "acceptance_criteria": [
+    "Both copy variants correct and measured",
+    "Atomic updater tested by kill -9 mid-write",
+    "Explanations written"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P03.M02.theory",
+     "P03.M02.practice",
+     "P03.M02.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P03.M03",
+   "missions": [
+    {
+     "id": "P03.M02.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P03.M02.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P03.M02.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P03.M03",
+   "title": "Process lifecycle: fork, exec and wait",
+   "phase": "P03",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 3,
+   "prerequisites": [
+    "P03.M01"
+   ],
+   "objectives": [
+    "Explain fork/exec/wait/exit and copy-on-write semantics",
+    "Avoid zombies and orphans",
+    "Pass arguments, environment and descriptors across exec"
+   ],
+   "theory": [
+    "Process creation model",
+    "Exit status and reaping"
+   ],
+   "resources": [
+    {
+     "id": "ostep",
+     "role": "required",
+     "sections": "Ch.5 Process API; Ch.6 Direct Execution"
+    },
+    {
+     "id": "man7",
+     "role": "supplementary",
+     "sections": "fork(2), execve(2), waitpid(2)"
+    }
+   ],
+   "exercises": [
+    "Spawn a chain of children and collect statuses",
+    "Create and then fix a zombie"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Find why a child inherits an unwanted descriptor"
+   ],
+   "misconceptions": [
+    "'fork copies all memory immediately'",
+    "'wait only matters for exit codes'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P03.M03.q1",
+     "question": "What is returned in the parent vs child by fork?"
+    },
+    {
+     "id": "P03.M03.q2",
+     "question": "What reaps an orphan?"
+    },
+    {
+     "id": "P03.M03.q3",
+     "question": "What survives exec?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P03.M03.c1",
+     "title": "Process control"
+    }
+   ],
+   "acceptance_criteria": [
+    "Process-chain exercise passes",
+    "Zombie created and cleaned in a test",
+    "Descriptor inheritance explained"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P03.M03.theory",
+     "P03.M03.practice",
+     "P03.M03.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P03.M04",
+   "missions": [
+    {
+     "id": "P03.M03.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P03.M03.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P03.M03.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P03.M04",
+   "title": "Pipes, redirection and IPC",
+   "phase": "P03",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 3,
+   "prerequisites": [
+    "P03.M03"
+   ],
+   "objectives": [
+    "Wire pipelines with pipe/dup2 and close unused ends",
+    "Use FIFOs, socketpair and shared memory",
+    "Detect and avoid pipeline deadlocks"
+   ],
+   "theory": [
+    "Pipe semantics and buffering",
+    "Descriptor hygiene"
+   ],
+   "resources": [
+    {
+     "id": "beej-ipc",
+     "role": "required",
+     "sections": "Pipes; FIFOs; Message queues; Shared memory"
+    },
+    {
+     "id": "man7",
+     "role": "supplementary",
+     "sections": "pipe(2), pipe(7)"
+    }
+   ],
+   "exercises": [
+    "Implement `ls | wc -l` manually",
+    "Deliberately deadlock a pipeline then fix it"
+   ],
+   "challenges": [
+    "C009"
+   ],
+   "debugging_exercises": [
+    "Explain why a pipeline hangs when one end is left open"
+   ],
+   "misconceptions": [
+    "'Closing is optional'",
+    "'Pipes are unlimited'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P03.M04.q1",
+     "question": "What happens when the writer closes?"
+    },
+    {
+     "id": "P03.M04.q2",
+     "question": "How big is the pipe buffer and why does it matter?"
+    },
+    {
+     "id": "P03.M04.q3",
+     "question": "Why dup2 before exec?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P03.M04.c1",
+     "title": "IPC and pipelines"
+    }
+   ],
+   "acceptance_criteria": [
+    "Challenge C009 passes",
+    "Deadlock reproduced and diagnosed",
+    "No leaked descriptors"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P03.M04.practice"
+    ],
+    "self_assessed_missions": [
+     "P03.M04.theory",
+     "P03.M04.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": null,
+   "next": "P03.M05",
+   "missions": [
+    {
+     "id": "P03.M04.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P03.M04.practice",
+     "kind": "practice",
+     "title": "Pass the module challenges: C009",
+     "done_when": [
+      "Every listed challenge's `make test` passes",
+      "Decomposition or debugging notes recorded where the challenge asks for them"
+     ],
+     "verify": {
+      "type": "challenges",
+      "ids": [
+       "C009"
+      ]
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P03.M04.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P03.M05",
+   "title": "Signals",
+   "phase": "P03",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 3,
+   "prerequisites": [
+    "P03.M03"
+   ],
+   "objectives": [
+    "Install handlers with sigaction and keep them async-signal-safe",
+    "Block, wait for and mask signals correctly",
+    "Use SIGCHLD to reap children"
+   ],
+   "theory": [
+    "Signal delivery semantics",
+    "Async-signal-safety"
+   ],
+   "resources": [
+    {
+     "id": "signal7",
+     "role": "required",
+     "sections": "Whole page"
+    },
+    {
+     "id": "ostep",
+     "role": "supplementary",
+     "sections": "Process API chapter, signals discussion"
+    }
+   ],
+   "exercises": [
+    "Write a handler that sets a flag; make it correct and race-free using sigprocmask/sigsuspend",
+    "Handle SIGINT/SIGTSTP in a child tree"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain a lost-wakeup race around sigsuspend"
+   ],
+   "misconceptions": [
+    "'printf in handlers is fine'",
+    "'Signals queue'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P03.M05.q1",
+     "question": "Which functions are async-signal-safe?"
+    },
+    {
+     "id": "P03.M05.q2",
+     "question": "Why is signal() discouraged?"
+    },
+    {
+     "id": "P03.M05.q3",
+     "question": "How are standard signals coalesced?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P03.M05.c1",
+     "title": "Signal-safe programming"
+    }
+   ],
+   "acceptance_criteria": [
+    "Handler passes a race stress test",
+    "SIGCHLD reaper correct",
+    "Safe-function list recorded"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P03.M05.theory",
+     "P03.M05.practice",
+     "P03.M05.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P03.M06",
+   "missions": [
+    {
+     "id": "P03.M05.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P03.M05.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P03.M05.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P03.M06",
+   "title": "Process groups, sessions and terminal control",
+   "phase": "P03",
+   "difficulty": 4,
+   "optional": false,
+   "weight": 4,
+   "prerequisites": [
+    "P03.M05"
+   ],
+   "objectives": [
+    "Explain sessions, controlling terminals and foreground/background groups",
+    "Use setpgid, tcsetpgrp and terminal modes",
+    "Implement job-control behaviour"
+   ],
+   "theory": [
+    "Job control model",
+    "Terminal line discipline"
+   ],
+   "resources": [
+    {
+     "id": "man7",
+     "role": "required",
+     "sections": "setpgid(2), tcsetpgrp(3), termios(3), credentials(7)"
+    },
+    {
+     "id": "kdocs",
+     "role": "advanced",
+     "sections": "tty documentation"
+    }
+   ],
+   "exercises": [
+    "Observe process groups of a pipeline with ps -o pid,pgid,sid,tty",
+    "Build a tiny supervisor that moves jobs between fg and bg"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain why Ctrl-Z stops a whole pipeline"
+   ],
+   "misconceptions": [
+    "'Ctrl-C kills one process'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P03.M06.q1",
+     "question": "Who receives SIGINT from the tty?"
+    },
+    {
+     "id": "P03.M06.q2",
+     "question": "What is a session leader?"
+    },
+    {
+     "id": "P03.M06.q3",
+     "question": "Why must the shell setpgid in both parent and child?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P03.M06.c1",
+     "title": "Job control"
+    }
+   ],
+   "acceptance_criteria": [
+    "Supervisor demo works",
+    "Explanations written",
+    "Pipeline pgids shown correct"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P03.M06.theory",
+     "P03.M06.practice",
+     "P03.M06.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P03.M07",
+   "missions": [
+    {
+     "id": "P03.M06.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P03.M06.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P03.M06.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P03.M07",
+   "title": "Resource limits, zombies and orphans in depth",
+   "phase": "P03",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 3,
+   "prerequisites": [
+    "P03.M03"
+   ],
+   "objectives": [
+    "Use getrlimit/setrlimit/ulimit and cgroups concepts",
+    "Explain OOM behaviour and fd exhaustion",
+    "Sandbox a child with limits and timeouts"
+   ],
+   "theory": [
+    "Resource limits",
+    "Failure modes under exhaustion"
+   ],
+   "resources": [
+    {
+     "id": "man7",
+     "role": "required",
+     "sections": "getrlimit(2), prlimit(1), proc(5)"
+    },
+    {
+     "id": "kdocs",
+     "role": "supplementary",
+     "sections": "cgroup-v2"
+    }
+   ],
+   "exercises": [
+    "Run a child with RLIMIT_CPU and RLIMIT_AS and observe failure modes",
+    "Cause and recover from fd exhaustion"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain why a limit is not enforced as expected"
+   ],
+   "misconceptions": [
+    "'ulimit is global'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P03.M07.q1",
+     "question": "What signal kills a process over RLIMIT_CPU?"
+    },
+    {
+     "id": "P03.M07.q2",
+     "question": "How does the OOM killer choose?"
+    },
+    {
+     "id": "P03.M07.q3",
+     "question": "How do limits inherit across fork/exec?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P03.M07.c1",
+     "title": "Resource control"
+    }
+   ],
+   "acceptance_criteria": [
+    "Limit experiments reproduced and recorded",
+    "Timeout wrapper works",
+    "Notes on OOM behaviour in WSL"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P03.M07.theory",
+     "P03.M07.practice",
+     "P03.M07.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P03.M08",
+   "missions": [
+    {
+     "id": "P03.M07.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P03.M07.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P03.M07.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P03.M08",
+   "title": "Project: MiniSH",
+   "phase": "P03",
+   "difficulty": 4,
+   "optional": false,
+   "weight": 6,
+   "prerequisites": [
+    "P03.M04",
+    "P03.M06",
+    "P03.M07"
+   ],
+   "objectives": [
+    "Build a shell with pipelines, redirection, background jobs, signals and job control",
+    "Verify no descriptor leaks, zombies or deadlocks",
+    "Test failure paths"
+   ],
+   "theory": [
+    "Shell grammar and execution",
+    "Job control integration"
+   ],
+   "resources": [
+    {
+     "id": "ostep",
+     "role": "required",
+     "sections": "Ch.5 Process API"
+    },
+    {
+     "id": "man7",
+     "role": "required",
+     "sections": "execve, pipe, dup2, waitpid, setpgid"
+    }
+   ],
+   "exercises": [
+    "Implement milestones in order with per-milestone tests",
+    "Write a failure-path test list"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Fix a pipeline that deadlocks when a middle command exits early"
+   ],
+   "misconceptions": [
+    "'Works on my machine' (verify with the provided harness and strace)"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P03.M08.q1",
+     "question": "How does your shell avoid zombies?"
+    },
+    {
+     "id": "P03.M08.q2",
+     "question": "How are pipeline pgids handled?"
+    },
+    {
+     "id": "P03.M08.q3",
+     "question": "What happens on Ctrl-C at an empty prompt?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P03.M08.c1",
+     "title": "Shell construction"
+    }
+   ],
+   "acceptance_criteria": [
+    "All MiniSH milestone tests pass",
+    "No fd leaks or zombies under stress",
+    "Failure-path tests documented"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P03.M08.exec",
+     "P03.M08.redirect",
+     "P03.M08.pipeline",
+     "P03.M08.background",
+     "P03.M08.signals",
+     "P03.M08.jobcontrol",
+     "P03.M08.leaks"
+    ],
+    "self_assessed_missions": [
+     "P03.M08.theory",
+     "P03.M08.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": "minish",
+   "next": "P04.M01",
+   "missions": [
+    {
+     "id": "P03.M08.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P03.M08.exec",
+     "kind": "project-milestone",
+     "title": "Parse and execute simple commands",
+     "done_when": [
+      "`make test-exec` passes in projects/minish",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/minish",
+      "target": "test-exec"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P03.M08.redirect",
+     "kind": "project-milestone",
+     "title": "Redirection",
+     "done_when": [
+      "`make test-redirect` passes in projects/minish",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/minish",
+      "target": "test-redirect"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P03.M08.pipeline",
+     "kind": "project-milestone",
+     "title": "Pipelines",
+     "done_when": [
+      "`make test-pipeline` passes in projects/minish",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/minish",
+      "target": "test-pipeline"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P03.M08.background",
+     "kind": "project-milestone",
+     "title": "Background execution",
+     "done_when": [
+      "`make test-background` passes in projects/minish",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/minish",
+      "target": "test-background"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P03.M08.signals",
+     "kind": "project-milestone",
+     "title": "Signal handling",
+     "done_when": [
+      "`make test-signals` passes in projects/minish",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/minish",
+      "target": "test-signals"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P03.M08.jobcontrol",
+     "kind": "project-milestone",
+     "title": "Job control",
+     "done_when": [
+      "`make test-jobcontrol` passes in projects/minish",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/minish",
+      "target": "test-jobcontrol"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P03.M08.leaks",
+     "kind": "project-milestone",
+     "title": "No fd leaks or zombies",
+     "done_when": [
+      "`make test-leaks` passes in projects/minish",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/minish",
+      "target": "test-leaks"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P03.M08.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  }
+ ]
+}

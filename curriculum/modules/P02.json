@@ -1,0 +1,1411 @@
+{
+ "schema_version": 1,
+ "modules": [
+  {
+   "id": "P02.M01",
+   "title": "C fundamentals and types",
+   "phase": "P02",
+   "difficulty": 1,
+   "optional": false,
+   "weight": 1,
+   "prerequisites": [
+    "P01.M05",
+    "P01.M08"
+   ],
+   "objectives": [
+    "Use C types, operators, control flow, functions and the preprocessor correctly",
+    "Read compiler warnings (-Wall -Wextra) as feedback",
+    "Explain integer promotion and conversion rules"
+   ],
+   "theory": [
+    "C abstract machine",
+    "Integer promotions and usual arithmetic conversions"
+   ],
+   "resources": [
+    {
+     "id": "beej-c",
+     "role": "required",
+     "sections": "Whole guide, chapters 1-12"
+    },
+    {
+     "id": "cppref",
+     "role": "supplementary",
+     "sections": "C language reference"
+    }
+   ],
+   "exercises": [
+    "Write 10 small programs covering each control-flow construct, compiled with -Wall -Wextra -Werror",
+    "Implement a tiny stack calculator"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "A program works at -O0 and misbehaves at -O2: find the undefined behaviour"
+   ],
+   "misconceptions": [
+    "'int is 32 bits' (implementation-defined)",
+    "'char is signed'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P02.M01.q1",
+     "question": "What is the type of 'a' + 1?"
+    },
+    {
+     "id": "P02.M01.q2",
+     "question": "Why is `sizeof` not a function?"
+    },
+    {
+     "id": "P02.M01.q3",
+     "question": "What does `static` mean at file scope vs function scope?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P02.M01.c1",
+     "title": "Core C fluency"
+    }
+   ],
+   "acceptance_criteria": [
+    "Zero warnings on all exercises",
+    "Can explain promotion rules with examples",
+    "Calculator passes its own tests"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P02.M01.theory",
+     "P02.M01.practice",
+     "P02.M01.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P02.M02",
+   "missions": [
+    {
+     "id": "P02.M01.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P02.M01.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P02.M01.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P02.M02",
+   "title": "Pointers, arrays and strings",
+   "phase": "P02",
+   "difficulty": 2,
+   "optional": false,
+   "weight": 2,
+   "prerequisites": [
+    "P02.M01"
+   ],
+   "objectives": [
+    "Use pointers, pointer arithmetic and arrays interchangeably where the language allows",
+    "Implement string functions safely",
+    "Reason about const-correctness and pointer-to-pointer"
+   ],
+   "theory": [
+    "Array decay and pointer arithmetic",
+    "NUL-terminated strings and buffer bounds"
+   ],
+   "resources": [
+    {
+     "id": "beej-c",
+     "role": "required",
+     "sections": "Pointers; Arrays; Strings; Pointers II chapters"
+    },
+    {
+     "id": "dis",
+     "role": "supplementary",
+     "sections": "the arrays, strings and pointers sections"
+    }
+   ],
+   "exercises": [
+    "Re-implement strlen, strcpy, memmove, strtok_r semantics from the man pages",
+    "Draw memory diagrams for every pointer exercise before coding"
+   ],
+   "challenges": [
+    "C004"
+   ],
+   "debugging_exercises": [
+    "Fix an off-by-one that corrupts a neighbouring variable"
+   ],
+   "misconceptions": [
+    "'Arrays are pointers' (they decay; sizeof differs)",
+    "'strncpy is the safe strcpy'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P02.M02.q1",
+     "question": "Why does sizeof(arr) differ from sizeof(ptr)?"
+    },
+    {
+     "id": "P02.M02.q2",
+     "question": "What makes memmove different from memcpy?"
+    },
+    {
+     "id": "P02.M02.q3",
+     "question": "What does `const char *const p` protect?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P02.M02.c1",
+     "title": "Pointer fluency"
+    }
+   ],
+   "acceptance_criteria": [
+    "Challenge C004 passes",
+    "Memory diagrams recorded for each exercise",
+    "Sanitizer clean"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P02.M02.practice"
+    ],
+    "self_assessed_missions": [
+     "P02.M02.theory",
+     "P02.M02.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": null,
+   "next": "P02.M03",
+   "missions": [
+    {
+     "id": "P02.M02.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P02.M02.practice",
+     "kind": "practice",
+     "title": "Pass the module challenges: C004",
+     "done_when": [
+      "Every listed challenge's `make test` passes",
+      "Decomposition or debugging notes recorded where the challenge asks for them"
+     ],
+     "verify": {
+      "type": "challenges",
+      "ids": [
+       "C004"
+      ]
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P02.M02.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P02.M03",
+   "title": "Structs, unions, alignment and padding",
+   "phase": "P02",
+   "difficulty": 2,
+   "optional": false,
+   "weight": 2,
+   "prerequisites": [
+    "P02.M02"
+   ],
+   "objectives": [
+    "Predict struct layout, padding and sizeof",
+    "Use unions and bit-fields correctly and know their portability limits",
+    "Use function pointers to build dispatch tables"
+   ],
+   "theory": [
+    "Alignment rules and ABI",
+    "Tagged unions"
+   ],
+   "resources": [
+    {
+     "id": "dis",
+     "role": "required",
+     "sections": "Ch.2 Structs"
+    },
+    {
+     "id": "csapp",
+     "role": "supplementary",
+     "sections": "Ch.3.9 Heterogeneous Data Structures"
+    }
+   ],
+   "exercises": [
+    "Predict then check offsetof for 10 structs; reorder fields to minimise size",
+    "Build a vtable-style dispatch with function pointers"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain why a packed struct crashes on one architecture"
+   ],
+   "misconceptions": [
+    "'Padding is waste to be removed everywhere' (misalignment costs)",
+    "'Unions are type-punning-safe in C++'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P02.M03.q1",
+     "question": "Why does field order change sizeof?"
+    },
+    {
+     "id": "P02.M03.q2",
+     "question": "What does the ABI say about alignment of long double?"
+    },
+    {
+     "id": "P02.M03.q3",
+     "question": "How does a tagged union avoid UB?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P02.M03.c1",
+     "title": "Data layout reasoning"
+    }
+   ],
+   "acceptance_criteria": [
+    "Predictions match offsetof output",
+    "Dispatch table exercise passes",
+    "Padding analysis written up"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P02.M03.theory",
+     "P02.M03.practice",
+     "P02.M03.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P02.M04",
+   "missions": [
+    {
+     "id": "P02.M03.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P02.M03.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P02.M03.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P02.M04",
+   "title": "Memory layout: stack, heap and dynamic allocation",
+   "phase": "P02",
+   "difficulty": 2,
+   "optional": false,
+   "weight": 2,
+   "prerequisites": [
+    "P02.M02"
+   ],
+   "objectives": [
+    "Draw a process address space and place every variable in it",
+    "Use malloc/calloc/realloc/free with strict ownership rules",
+    "Avoid leaks, double frees and use-after-free"
+   ],
+   "theory": [
+    "Virtual address space segments",
+    "Ownership and lifetime"
+   ],
+   "resources": [
+    {
+     "id": "dis",
+     "role": "required",
+     "sections": "the C pointers and memory layout chapter"
+    },
+    {
+     "id": "man7",
+     "role": "supplementary",
+     "sections": "malloc(3), brk(2), mmap(2)"
+    },
+    {
+     "id": "csapp",
+     "role": "advanced",
+     "sections": "Ch.9.9 Dynamic Memory Allocation"
+    }
+   ],
+   "exercises": [
+    "Print addresses of globals, stack, heap, mmap regions and map them to /proc/self/maps",
+    "Write a program with a documented ownership table"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Find a use-after-free that only crashes sometimes"
+   ],
+   "misconceptions": [
+    "'free() returns memory to the OS'",
+    "'Stack memory is zeroed'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P02.M04.q1",
+     "question": "What does realloc do on failure?"
+    },
+    {
+     "id": "P02.M04.q2",
+     "question": "Where does a string literal live?"
+    },
+    {
+     "id": "P02.M04.q3",
+     "question": "Why can the same bug crash only in release builds?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P02.M04.c1",
+     "title": "Memory model fluency"
+    }
+   ],
+   "acceptance_criteria": [
+    "Address-space map matches /proc/self/maps",
+    "Ownership table documented",
+    "Valgrind reports zero errors"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P02.M04.theory",
+     "P02.M04.practice",
+     "P02.M04.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P02.M05",
+   "missions": [
+    {
+     "id": "P02.M04.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P02.M04.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P02.M04.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P02.M05",
+   "title": "Undefined behavior, sanitizers and Valgrind",
+   "phase": "P02",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 3,
+   "prerequisites": [
+    "P02.M04",
+    "P01.M07"
+   ],
+   "objectives": [
+    "Recognise common UB and why compilers exploit it",
+    "Use ASan, UBSan, MSan awareness and Valgrind effectively",
+    "Read sanitizer reports to a root cause"
+   ],
+   "theory": [
+    "UB taxonomy",
+    "Shadow memory and instrumentation overheads"
+   ],
+   "resources": [
+    {
+     "id": "asan",
+     "role": "required",
+     "sections": "Usage; Flags"
+    },
+    {
+     "id": "ubsan",
+     "role": "required",
+     "sections": "Checks list"
+    },
+    {
+     "id": "valgrind",
+     "role": "supplementary",
+     "sections": "Memcheck manual"
+    }
+   ],
+   "exercises": [
+    "Introduce each of 8 classic bugs on purpose and read the sanitizer report",
+    "Compare ASan and Valgrind output on the same bug"
+   ],
+   "challenges": [
+    "C005"
+   ],
+   "debugging_exercises": [
+    "Find all memory errors in the provided broken program"
+   ],
+   "misconceptions": [
+    "'It ran fine so it is fine'",
+    "'Sanitizers find every bug'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P02.M05.q1",
+     "question": "Why can overflow of signed int be optimised away?"
+    },
+    {
+     "id": "P02.M05.q2",
+     "question": "What is a redzone?"
+    },
+    {
+     "id": "P02.M05.q3",
+     "question": "What does Valgrind catch that ASan does not and vice versa?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P02.M05.c1",
+     "title": "Memory-error diagnosis"
+    }
+   ],
+   "acceptance_criteria": [
+    "Challenge C005 passes",
+    "Report-reading notes for 8 bug classes",
+    "Can explain two real UB-driven miscompilations"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P02.M05.practice"
+    ],
+    "self_assessed_missions": [
+     "P02.M05.theory",
+     "P02.M05.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": null,
+   "next": "P02.M06",
+   "missions": [
+    {
+     "id": "P02.M05.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P02.M05.practice",
+     "kind": "practice",
+     "title": "Pass the module challenges: C005",
+     "done_when": [
+      "Every listed challenge's `make test` passes",
+      "Decomposition or debugging notes recorded where the challenge asks for them"
+     ],
+     "verify": {
+      "type": "challenges",
+      "ids": [
+       "C005"
+      ]
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P02.M05.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P02.M06",
+   "title": "Data structures and complexity in C",
+   "phase": "P02",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 3,
+   "prerequisites": [
+    "P02.M04",
+    "P01.M10"
+   ],
+   "objectives": [
+    "Implement dynamic array, linked list, hash table, ring buffer and tree",
+    "Choose by access pattern and measure",
+    "Prove amortised bounds for growth strategies"
+   ],
+   "theory": [
+    "Amortised analysis",
+    "Hash functions and collision strategies"
+   ],
+   "resources": [
+    {
+     "id": "algo-erickson",
+     "role": "required",
+     "sections": "Hash tables; Amortized analysis (search the chapter index for these topics)"
+    },
+    {
+     "id": "beej-c",
+     "role": "supplementary",
+     "sections": "Structs and Dynamic memory"
+    }
+   ],
+   "exercises": [
+    "Implement each structure with a documented invariant and tests",
+    "Measure insert/lookup scaling and compare with theory"
+   ],
+   "challenges": [
+    "C006"
+   ],
+   "debugging_exercises": [
+    "A hash table slows to a crawl on certain keys: diagnose"
+   ],
+   "misconceptions": [
+    "'Linked lists are faster for inserts' (cache effects)"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P02.M06.q1",
+     "question": "Why double the capacity rather than add a constant?"
+    },
+    {
+     "id": "P02.M06.q2",
+     "question": "What is a load factor and why cap it?"
+    },
+    {
+     "id": "P02.M06.q3",
+     "question": "When is a ring buffer the right choice?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P02.M06.c1",
+     "title": "Core data structures"
+    }
+   ],
+   "acceptance_criteria": [
+    "Challenge C006 passes",
+    "Benchmarks recorded in benchmarks/",
+    "Invariants documented"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P02.M06.practice"
+    ],
+    "self_assessed_missions": [
+     "P02.M06.theory",
+     "P02.M06.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": null,
+   "next": "P02.M07",
+   "missions": [
+    {
+     "id": "P02.M06.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P02.M06.practice",
+     "kind": "practice",
+     "title": "Pass the module challenges: C006",
+     "done_when": [
+      "Every listed challenge's `make test` passes",
+      "Decomposition or debugging notes recorded where the challenge asks for them"
+     ],
+     "verify": {
+      "type": "challenges",
+      "ids": [
+       "C006"
+      ]
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P02.M06.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P02.M07",
+   "title": "Cache locality and performance basics",
+   "phase": "P02",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 3,
+   "prerequisites": [
+    "P02.M06",
+    "P01.M09"
+   ],
+   "objectives": [
+    "Measure with hyperfine/perf-like tools and avoid benchmarking mistakes",
+    "Exploit locality: layout, blocking, struct-of-arrays",
+    "Explain the effect of the memory hierarchy on algorithms"
+   ],
+   "theory": [
+    "Spatial and temporal locality",
+    "Benchmark methodology"
+   ],
+   "resources": [
+    {
+     "id": "drepper",
+     "role": "required",
+     "sections": "Sections 2-3 CPU caches"
+    },
+    {
+     "id": "gregg",
+     "role": "supplementary",
+     "sections": "Methodology articles"
+    },
+    {
+     "id": "csapp",
+     "role": "advanced",
+     "sections": "Ch.6"
+    }
+   ],
+   "exercises": [
+    "Traverse a matrix in both orders and quantify the gap",
+    "Write a micro-benchmark that avoids dead-code elimination"
+   ],
+   "challenges": [
+    "C007"
+   ],
+   "debugging_exercises": [
+    "Explain why a 'faster' algorithm is slower on small inputs"
+   ],
+   "misconceptions": [
+    "'Big-O predicts wall time'",
+    "'One run is a benchmark'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P02.M07.q1",
+     "question": "What is false sharing (preview)?"
+    },
+    {
+     "id": "P02.M07.q2",
+     "question": "Why warm up and repeat a benchmark?"
+    },
+    {
+     "id": "P02.M07.q3",
+     "question": "What does a cache line size imply for layouts?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P02.M07.c1",
+     "title": "Performance measurement"
+    }
+   ],
+   "acceptance_criteria": [
+    "Challenge C007 passes",
+    "Benchmark report with variance recorded",
+    "Explanations written"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P02.M07.practice"
+    ],
+    "self_assessed_missions": [
+     "P02.M07.theory",
+     "P02.M07.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": null,
+   "next": "P02.M08",
+   "missions": [
+    {
+     "id": "P02.M07.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P02.M07.practice",
+     "kind": "practice",
+     "title": "Pass the module challenges: C007",
+     "done_when": [
+      "Every listed challenge's `make test` passes",
+      "Decomposition or debugging notes recorded where the challenge asks for them"
+     ],
+     "verify": {
+      "type": "challenges",
+      "ids": [
+       "C007"
+      ]
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P02.M07.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P02.M08",
+   "title": "Error handling, testing and fuzzing",
+   "phase": "P02",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 3,
+   "prerequisites": [
+    "P02.M05"
+   ],
+   "objectives": [
+    "Design error-handling conventions for C libraries",
+    "Write unit tests and property-style tests",
+    "Fuzz a parser with libFuzzer/AFL-style tooling"
+   ],
+   "theory": [
+    "Error propagation patterns (errno, return codes, out-params)",
+    "Coverage-guided fuzzing basics"
+   ],
+   "resources": [
+    {
+     "id": "asan",
+     "role": "required",
+     "sections": "Pairing with fuzzers"
+    },
+    {
+     "id": "man7",
+     "role": "supplementary",
+     "sections": "errno(3), perror(3)"
+    }
+   ],
+   "exercises": [
+    "Add failure-injection to an allocator wrapper and test every error path",
+    "Fuzz a small parser for 10 minutes and triage findings"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Triage a fuzzer crash to a minimal reproducer"
+   ],
+   "misconceptions": [
+    "'Error paths are rare so untested is fine'",
+    "'Fuzzing replaces tests'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P02.M08.q1",
+     "question": "What should a library do when malloc fails?"
+    },
+    {
+     "id": "P02.M08.q2",
+     "question": "How does coverage guidance find bugs faster than random input?"
+    },
+    {
+     "id": "P02.M08.q3",
+     "question": "What is a minimal reproducer?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P02.M08.c1",
+     "title": "Defensive C engineering"
+    }
+   ],
+   "acceptance_criteria": [
+    "All error paths exercised by tests",
+    "Fuzz finding triaged or none found with run log",
+    "Failure-injection harness in repo"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P02.M08.theory",
+     "P02.M08.practice",
+     "P02.M08.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P02.M09",
+   "missions": [
+    {
+     "id": "P02.M08.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P02.M08.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P02.M08.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P02.M09",
+   "title": "Allocator design and fragmentation",
+   "phase": "P02",
+   "difficulty": 4,
+   "optional": false,
+   "weight": 4,
+   "prerequisites": [
+    "P02.M07",
+    "P02.M08"
+   ],
+   "objectives": [
+    "Design free-list, arena and size-class allocators",
+    "Quantify internal and external fragmentation",
+    "Implement coalescing and alignment correctly"
+   ],
+   "theory": [
+    "Allocator policies (first/best/next fit; segregated lists)",
+    "Fragmentation measurement"
+   ],
+   "resources": [
+    {
+     "id": "csapp",
+     "role": "required",
+     "sections": "Ch.9.9 Dynamic Memory Allocation (concepts)"
+    },
+    {
+     "id": "drepper",
+     "role": "supplementary",
+     "sections": "Memory allocation sections"
+    },
+    {
+     "id": "dis",
+     "role": "supplementary",
+     "sections": "dynamic memory sections"
+    }
+   ],
+   "exercises": [
+    "Implement an arena allocator and a free-list allocator behind the same interface",
+    "Replay an allocation trace and plot fragmentation"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "A heap-checker you wrote catches your own corruption bug"
+   ],
+   "misconceptions": [
+    "'Best fit is always best'",
+    "'Alignment is a detail'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P02.M09.q1",
+     "question": "Why coalesce on free?"
+    },
+    {
+     "id": "P02.M09.q2",
+     "question": "What is the cost of splitting blocks?"
+    },
+    {
+     "id": "P02.M09.q3",
+     "question": "How do size classes bound fragmentation?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P02.M09.c1",
+     "title": "Allocator engineering"
+    }
+   ],
+   "acceptance_criteria": [
+    "Heap checker validates invariants",
+    "Fragmentation report from replay traces",
+    "Allocator passes stress tests under ASan"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P02.M09.theory",
+     "P02.M09.practice",
+     "P02.M09.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P02.M10",
+   "missions": [
+    {
+     "id": "P02.M09.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P02.M09.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P02.M09.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P02.M10",
+   "title": "Project: MemLab",
+   "phase": "P02",
+   "difficulty": 4,
+   "optional": false,
+   "weight": 6,
+   "prerequisites": [
+    "P02.M06",
+    "P02.M08",
+    "P02.M09"
+   ],
+   "objectives": [
+    "Deliver dynamic array, string builder, linked list, hash table, ring buffer, arena and general allocator",
+    "Test with sanitizers, failure injection and benchmarks",
+    "Produce benchmark and fragmentation reports"
+   ],
+   "theory": [
+    "Library API design in C",
+    "Test strategy for memory-heavy code"
+   ],
+   "resources": [
+    {
+     "id": "beej-c",
+     "role": "required",
+     "sections": "Reference as needed"
+    },
+    {
+     "id": "csapp",
+     "role": "supplementary",
+     "sections": "Ch.9.9"
+    }
+   ],
+   "exercises": [
+    "Implement milestones in order; each has its own test target",
+    "Write the final benchmark report"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Fix a double free found by the allocator's heap checker"
+   ],
+   "misconceptions": [
+    "'It passes tests so it is done' (acceptance includes sanitizer, failure-injection and benchmark evidence)"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P02.M10.q1",
+     "question": "How do your tests prove an allocation failure is handled?"
+    },
+    {
+     "id": "P02.M10.q2",
+     "question": "What invariants does each structure maintain?"
+    },
+    {
+     "id": "P02.M10.q3",
+     "question": "What does your benchmark not measure?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P02.M10.c1",
+     "title": "Memory-safe library construction"
+    }
+   ],
+   "acceptance_criteria": [
+    "All MemLab milestone tests pass",
+    "ASan and UBSan clean",
+    "Benchmark and fragmentation reports written"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P02.M10.dynarray",
+     "P02.M10.strbuilder",
+     "P02.M10.list",
+     "P02.M10.hashtable",
+     "P02.M10.ringbuf",
+     "P02.M10.arena",
+     "P02.M10.allocator",
+     "P02.M10.failinject",
+     "P02.M10.sanitize",
+     "P02.M10.report"
+    ],
+    "self_assessed_missions": [
+     "P02.M10.theory",
+     "P02.M10.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": "memlab",
+   "next": "P03.M01",
+   "missions": [
+    {
+     "id": "P02.M10.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P02.M10.dynarray",
+     "kind": "project-milestone",
+     "title": "Dynamic array",
+     "done_when": [
+      "`make test-dynarray` passes in projects/memlab",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/memlab",
+      "target": "test-dynarray"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P02.M10.strbuilder",
+     "kind": "project-milestone",
+     "title": "String builder",
+     "done_when": [
+      "`make test-strbuilder` passes in projects/memlab",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/memlab",
+      "target": "test-strbuilder"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P02.M10.list",
+     "kind": "project-milestone",
+     "title": "Linked list",
+     "done_when": [
+      "`make test-list` passes in projects/memlab",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/memlab",
+      "target": "test-list"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P02.M10.hashtable",
+     "kind": "project-milestone",
+     "title": "Hash table",
+     "done_when": [
+      "`make test-hashtable` passes in projects/memlab",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/memlab",
+      "target": "test-hashtable"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P02.M10.ringbuf",
+     "kind": "project-milestone",
+     "title": "Ring buffer",
+     "done_when": [
+      "`make test-ringbuf` passes in projects/memlab",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/memlab",
+      "target": "test-ringbuf"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P02.M10.arena",
+     "kind": "project-milestone",
+     "title": "Arena allocator",
+     "done_when": [
+      "`make test-arena` passes in projects/memlab",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/memlab",
+      "target": "test-arena"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P02.M10.allocator",
+     "kind": "project-milestone",
+     "title": "General-purpose allocator",
+     "done_when": [
+      "`make test-allocator` passes in projects/memlab",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/memlab",
+      "target": "test-allocator"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P02.M10.failinject",
+     "kind": "project-milestone",
+     "title": "Allocation failure injection",
+     "done_when": [
+      "`make test-failinject` passes in projects/memlab",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/memlab",
+      "target": "test-failinject"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P02.M10.sanitize",
+     "kind": "project-milestone",
+     "title": "Sanitizer-clean",
+     "done_when": [
+      "`make test-sanitize` passes in projects/memlab",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/memlab",
+      "target": "test-sanitize"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P02.M10.report",
+     "kind": "report",
+     "title": "Benchmark and fragmentation report",
+     "done_when": [
+      "Report file exists at benchmarks/memlab-report.md with at least 400 bytes of real content",
+      "Contents reflect measurements you ran"
+     ],
+     "verify": {
+      "type": "file",
+      "path": "benchmarks/memlab-report.md",
+      "min_bytes": 400
+     },
+     "evidence": "file"
+    },
+    {
+     "id": "P02.M10.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,838 @@
+{
+ "schema_version": 1,
+ "modules": [
+  {
+   "id": "P04.M01",
+   "title": "POSIX threads and data races",
+   "phase": "P04",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 3,
+   "prerequisites": [
+    "P03.M03",
+    "P02.M05"
+   ],
+   "objectives": [
+    "Create, join and detach threads; share data safely",
+    "Identify and reproduce data races",
+    "Use ThreadSanitizer to find races"
+   ],
+   "theory": [
+    "Thread vs process model",
+    "Data race definition and its consequences in C11"
+   ],
+   "resources": [
+    {
+     "id": "pthreads7",
+     "role": "required",
+     "sections": "Whole page"
+    },
+    {
+     "id": "ostep",
+     "role": "required",
+     "sections": "Ch.26 Concurrency: An Introduction; Ch.27 Thread API"
+    },
+    {
+     "id": "tsan",
+     "role": "supplementary",
+     "sections": "Usage"
+    }
+   ],
+   "exercises": [
+    "Write a racy counter, measure wrong results, then fix it",
+    "Use TSan to locate the race and read its report"
+   ],
+   "challenges": [
+    "C010"
+   ],
+   "debugging_exercises": [
+    "Fix the provided racy program without changing its output contract"
+   ],
+   "misconceptions": [
+    "'It works on my machine so there is no race'",
+    "'volatile makes it thread-safe'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P04.M01.q1",
+     "question": "What exactly is a data race?"
+    },
+    {
+     "id": "P04.M01.q2",
+     "question": "Why can't you reason about a racy program?"
+    },
+    {
+     "id": "P04.M01.q3",
+     "question": "What does join guarantee about memory visibility?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P04.M01.c1",
+     "title": "Race recognition"
+    }
+   ],
+   "acceptance_criteria": [
+    "Challenge C010 passes",
+    "TSan clean on the fix",
+    "Race explanation written"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P04.M01.practice"
+    ],
+    "self_assessed_missions": [
+     "P04.M01.theory",
+     "P04.M01.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": null,
+   "next": "P04.M02",
+   "missions": [
+    {
+     "id": "P04.M01.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P04.M01.practice",
+     "kind": "practice",
+     "title": "Pass the module challenges: C010",
+     "done_when": [
+      "Every listed challenge's `make test` passes",
+      "Decomposition or debugging notes recorded where the challenge asks for them"
+     ],
+     "verify": {
+      "type": "challenges",
+      "ids": [
+       "C010"
+      ]
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P04.M01.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P04.M02",
+   "title": "Mutexes, condition variables and semaphores",
+   "phase": "P04",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 3,
+   "prerequisites": [
+    "P04.M01"
+   ],
+   "objectives": [
+    "Protect invariants with mutexes",
+    "Use condition variables with the correct predicate loop",
+    "Use semaphores and know their limits"
+   ],
+   "theory": [
+    "Monitors and invariants",
+    "Spurious wakeups and lost wakeups"
+   ],
+   "resources": [
+    {
+     "id": "ostep",
+     "role": "required",
+     "sections": "Ch.28 Locks; Ch.30 Condition Variables; Ch.31 Semaphores"
+    },
+    {
+     "id": "pthreads7",
+     "role": "supplementary",
+     "sections": "Synchronization section"
+    }
+   ],
+   "exercises": [
+    "Implement a bounded buffer with mutex+condvars",
+    "Write down each invariant the mutex protects"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Find the lost wakeup that hangs the consumer"
+   ],
+   "misconceptions": [
+    "'if (!cond) wait' is enough (it must be while)",
+    "'More locks means more safety'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P04.M02.q1",
+     "question": "Why re-check the predicate after wakeup?"
+    },
+    {
+     "id": "P04.M02.q2",
+     "question": "When is a semaphore the wrong tool?"
+    },
+    {
+     "id": "P04.M02.q3",
+     "question": "What is lock granularity?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P04.M02.c1",
+     "title": "Locking discipline"
+    }
+   ],
+   "acceptance_criteria": [
+    "Bounded buffer passes stress test",
+    "Invariants documented",
+    "Lost-wakeup bug explained"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P04.M02.theory",
+     "P04.M02.practice",
+     "P04.M02.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P04.M03",
+   "missions": [
+    {
+     "id": "P04.M02.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P04.M02.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P04.M02.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P04.M03",
+   "title": "Atomic operations and memory ordering",
+   "phase": "P04",
+   "difficulty": 5,
+   "optional": false,
+   "weight": 5,
+   "prerequisites": [
+    "P04.M02",
+    "P01.M09"
+   ],
+   "objectives": [
+    "Use C11 atomics with explicit memory orders",
+    "Explain acquire/release and sequential consistency",
+    "Build a lock-free counter and spinlock and know when not to"
+   ],
+   "theory": [
+    "Happens-before",
+    "Compiler and CPU reordering"
+   ],
+   "resources": [
+    {
+     "id": "preshing",
+     "role": "required",
+     "sections": "Acquire and release semantics"
+    },
+    {
+     "id": "rust-atomics",
+     "role": "required",
+     "sections": "Ch.3 Memory Ordering (concepts apply to C11)"
+    },
+    {
+     "id": "intel-sdm",
+     "role": "advanced",
+     "sections": "Vol.3A Ch.9 Memory ordering"
+    }
+   ],
+   "exercises": [
+    "Implement a spinlock with atomic_flag and measure contention",
+    "Write a message-passing test that breaks with relaxed ordering"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain why a relaxed flag publication fails on weak architectures"
+   ],
+   "misconceptions": [
+    "'Atomic means ordered'",
+    "'x86 means I never need ordering'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P04.M03.q1",
+     "question": "What does release/acquire establish?"
+    },
+    {
+     "id": "P04.M03.q2",
+     "question": "Why is seq_cst the default?"
+    },
+    {
+     "id": "P04.M03.q3",
+     "question": "What is the ABA problem?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P04.M03.c1",
+     "title": "Memory ordering"
+    }
+   ],
+   "acceptance_criteria": [
+    "Spinlock and message-passing exercises done",
+    "Written ordering explanations",
+    "TSan and stress runs clean"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P04.M03.theory",
+     "P04.M03.practice",
+     "P04.M03.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P04.M04",
+   "missions": [
+    {
+     "id": "P04.M03.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P04.M03.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P04.M03.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P04.M04",
+   "title": "Deadlocks, livelocks and false sharing",
+   "phase": "P04",
+   "difficulty": 4,
+   "optional": false,
+   "weight": 4,
+   "prerequisites": [
+    "P04.M02",
+    "P02.M07"
+   ],
+   "objectives": [
+    "Detect and prevent deadlock using lock ordering",
+    "Recognise livelock and starvation",
+    "Measure and fix false sharing"
+   ],
+   "theory": [
+    "Coffman conditions",
+    "Cache coherence and false sharing"
+   ],
+   "resources": [
+    {
+     "id": "ostep",
+     "role": "required",
+     "sections": "Ch.32 Common Concurrency Problems"
+    },
+    {
+     "id": "drepper",
+     "role": "supplementary",
+     "sections": "Section 6.4.2 cache coherence"
+    }
+   ],
+   "exercises": [
+    "Build a classic deadlock, find it with gdb thread apply all bt, fix with ordering",
+    "Measure padded vs unpadded counters on multiple threads"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Diagnose a hang from a core dump"
+   ],
+   "misconceptions": [
+    "'Deadlock is rare so ignore it'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P04.M04.q1",
+     "question": "What are the four Coffman conditions?"
+    },
+    {
+     "id": "P04.M04.q2",
+     "question": "How does lock ordering break one?"
+    },
+    {
+     "id": "P04.M04.q3",
+     "question": "How do you pad to a cache line?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P04.M04.c1",
+     "title": "Concurrency failure modes"
+    }
+   ],
+   "acceptance_criteria": [
+    "Deadlock reproduced, diagnosed and fixed",
+    "False-sharing benchmark shows measured delta",
+    "Writeup in notebook"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P04.M04.theory",
+     "P04.M04.practice",
+     "P04.M04.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P04.M05",
+   "missions": [
+    {
+     "id": "P04.M04.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P04.M04.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P04.M04.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P04.M05",
+   "title": "Producer-consumer, work queues and thread pools",
+   "phase": "P04",
+   "difficulty": 4,
+   "optional": false,
+   "weight": 4,
+   "prerequisites": [
+    "P04.M02",
+    "P04.M04"
+   ],
+   "objectives": [
+    "Design a bounded queue and a worker pool",
+    "Implement graceful shutdown and cancellation",
+    "Reason about scheduling and fairness"
+   ],
+   "theory": [
+    "Queue invariants and shutdown protocols",
+    "Work stealing (overview)"
+   ],
+   "resources": [
+    {
+     "id": "ostep",
+     "role": "required",
+     "sections": "Ch.30-31 applied"
+    },
+    {
+     "id": "pthreads7",
+     "role": "supplementary",
+     "sections": "pthread_cancel notes"
+    }
+   ],
+   "exercises": [
+    "Implement a bounded queue and a pool with N workers",
+    "Add shutdown that drains or discards by policy"
+   ],
+   "challenges": [
+    "C011"
+   ],
+   "debugging_exercises": [
+    "Fix a pool that leaks threads at shutdown"
+   ],
+   "misconceptions": [
+    "'Shutdown is just setting a flag'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P04.M05.q1",
+     "question": "How do workers learn the queue is closed?"
+    },
+    {
+     "id": "P04.M05.q2",
+     "question": "What is back-pressure?"
+    },
+    {
+     "id": "P04.M05.q3",
+     "question": "Why bound the queue?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P04.M05.c1",
+     "title": "Concurrent system building blocks"
+    }
+   ],
+   "acceptance_criteria": [
+    "Challenge C011 passes",
+    "Pool shuts down cleanly under stress",
+    "TSan clean"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P04.M05.practice"
+    ],
+    "self_assessed_missions": [
+     "P04.M05.theory",
+     "P04.M05.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": null,
+   "next": "P04.M06",
+   "missions": [
+    {
+     "id": "P04.M05.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P04.M05.practice",
+     "kind": "practice",
+     "title": "Pass the module challenges: C011",
+     "done_when": [
+      "Every listed challenge's `make test` passes",
+      "Decomposition or debugging notes recorded where the challenge asks for them"
+     ],
+     "verify": {
+      "type": "challenges",
+      "ids": [
+       "C011"
+      ]
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P04.M05.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P04.M06",
+   "title": "Project: ThreadForge",
+   "phase": "P04",
+   "difficulty": 5,
+   "optional": false,
+   "weight": 6,
+   "prerequisites": [
+    "P04.M03",
+    "P04.M05"
+   ],
+   "objectives": [
+    "Build a thread pool and parallel file-processing engine",
+    "Prove correctness with race detection and stress tests",
+    "Measure scalability honestly"
+   ],
+   "theory": [
+    "Parallel decomposition",
+    "Scalability measurement (Amdahl, contention)"
+   ],
+   "resources": [
+    {
+     "id": "ostep",
+     "role": "required",
+     "sections": "Concurrency chapters"
+    },
+    {
+     "id": "gregg",
+     "role": "supplementary",
+     "sections": "Scalability methodology"
+    }
+   ],
+   "exercises": [
+    "Implement milestones in order",
+    "Produce a scaling report with variance"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Find the contention hotspot with perf-style sampling or manual instrumentation"
+   ],
+   "misconceptions": [
+    "'More threads = faster'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P04.M06.q1",
+     "question": "Where does your pool stop scaling and why?"
+    },
+    {
+     "id": "P04.M06.q2",
+     "question": "What is your shutdown protocol?"
+    },
+    {
+     "id": "P04.M06.q3",
+     "question": "How do you test for races?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P04.M06.c1",
+     "title": "Parallel systems construction"
+    }
+   ],
+   "acceptance_criteria": [
+    "All ThreadForge milestone tests pass",
+    "TSan clean",
+    "Scaling report with variance"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P04.M06.queue",
+     "P04.M06.pool",
+     "P04.M06.shutdown",
+     "P04.M06.fileproc",
+     "P04.M06.tsan",
+     "P04.M06.scaling"
+    ],
+    "self_assessed_missions": [
+     "P04.M06.theory",
+     "P04.M06.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": "threadforge",
+   "next": "P05.M01",
+   "missions": [
+    {
+     "id": "P04.M06.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P04.M06.queue",
+     "kind": "project-milestone",
+     "title": "Bounded queue",
+     "done_when": [
+      "`make test-queue` passes in projects/threadforge",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/threadforge",
+      "target": "test-queue"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P04.M06.pool",
+     "kind": "project-milestone",
+     "title": "Thread pool",
+     "done_when": [
+      "`make test-pool` passes in projects/threadforge",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/threadforge",
+      "target": "test-pool"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P04.M06.shutdown",
+     "kind": "project-milestone",
+     "title": "Graceful shutdown",
+     "done_when": [
+      "`make test-shutdown` passes in projects/threadforge",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/threadforge",
+      "target": "test-shutdown"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P04.M06.fileproc",
+     "kind": "project-milestone",
+     "title": "Parallel file processing",
+     "done_when": [
+      "`make test-fileproc` passes in projects/threadforge",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/threadforge",
+      "target": "test-fileproc"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P04.M06.tsan",
+     "kind": "project-milestone",
+     "title": "ThreadSanitizer clean",
+     "done_when": [
+      "`make test-tsan` passes in projects/threadforge",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/threadforge",
+      "target": "test-tsan"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P04.M06.scaling",
+     "kind": "report",
+     "title": "Scaling report",
+     "done_when": [
+      "Report file exists at benchmarks/threadforge-scaling.md with at least 400 bytes of real content",
+      "Contents reflect measurements you ran"
+     ],
+     "verify": {
+      "type": "file",
+      "path": "benchmarks/threadforge-scaling.md",
+      "min_bytes": 400
+     },
+     "evidence": "file"
+    },
+    {
+     "id": "P04.M06.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  }
+ ]
+}

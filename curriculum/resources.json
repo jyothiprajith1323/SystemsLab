@@ -1,0 +1,446 @@
+{
+ "schema_version": 1,
+ "resources": [
+  {
+   "id": "beej-c",
+   "title": "Beej's Guide to C Programming",
+   "url": "https://beej.us/guide/bgc/",
+   "kind": "book",
+   "cache": "none"
+  },
+  {
+   "id": "dis",
+   "title": "Dive Into Systems",
+   "url": "https://diveintosystems.org/",
+   "kind": "book",
+   "cache": "none"
+  },
+  {
+   "id": "csapp",
+   "title": "CS:APP - Computer Systems: A Programmer's Perspective (resources)",
+   "url": "https://csapp.cs.cmu.edu/",
+   "kind": "course",
+   "cache": "none"
+  },
+  {
+   "id": "cmu213",
+   "title": "CMU 15-213 Introduction to Computer Systems",
+   "url": "https://www.cs.cmu.edu/~213/",
+   "kind": "course",
+   "cache": "none"
+  },
+  {
+   "id": "godbolt",
+   "title": "Compiler Explorer",
+   "url": "https://godbolt.org/",
+   "kind": "tool",
+   "cache": "none"
+  },
+  {
+   "id": "cppref",
+   "title": "cppreference (C and C++ reference)",
+   "url": "https://en.cppreference.com/",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "ostep",
+   "title": "Operating Systems: Three Easy Pieces",
+   "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+   "kind": "book",
+   "cache": "none"
+  },
+  {
+   "id": "mit6181",
+   "title": "MIT 6.1810 Operating System Engineering",
+   "url": "https://pdos.csail.mit.edu/6.1810/",
+   "kind": "course",
+   "cache": "none"
+  },
+  {
+   "id": "xv6",
+   "title": "xv6 RISC-V source",
+   "url": "https://github.com/mit-pdos/xv6-riscv",
+   "kind": "code",
+   "cache": "none"
+  },
+  {
+   "id": "kdocs",
+   "title": "Linux kernel documentation",
+   "url": "https://docs.kernel.org/",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "man7",
+   "title": "Linux manual pages (man7.org)",
+   "url": "https://man7.org/linux/man-pages/",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "osdev",
+   "title": "OSDev Wiki",
+   "url": "https://wiki.osdev.org/",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "n2t",
+   "title": "Nand2Tetris",
+   "url": "https://www.nand2tetris.org/",
+   "kind": "course",
+   "cache": "none"
+  },
+  {
+   "id": "riscv",
+   "title": "RISC-V specifications",
+   "url": "https://riscv.org/technical/specifications/",
+   "kind": "spec",
+   "cache": "none"
+  },
+  {
+   "id": "intel-sdm",
+   "title": "Intel 64 and IA-32 Architectures Software Developer Manuals",
+   "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html",
+   "kind": "spec",
+   "cache": "none"
+  },
+  {
+   "id": "beej-net",
+   "title": "Beej's Guide to Network Programming",
+   "url": "https://beej.us/guide/bgnet/",
+   "kind": "book",
+   "cache": "none"
+  },
+  {
+   "id": "beej-ipc",
+   "title": "Beej's Guide to Unix IPC",
+   "url": "https://beej.us/guide/bgipc/",
+   "kind": "book",
+   "cache": "none"
+  },
+  {
+   "id": "rfc",
+   "title": "RFC Editor",
+   "url": "https://www.rfc-editor.org/",
+   "kind": "spec",
+   "cache": "none"
+  },
+  {
+   "id": "gdb",
+   "title": "GDB documentation",
+   "url": "https://sourceware.org/gdb/documentation/",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "valgrind",
+   "title": "Valgrind documentation",
+   "url": "https://valgrind.org/docs/",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "gregg",
+   "title": "Brendan Gregg - performance resources",
+   "url": "https://www.brendangregg.com/",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "asan",
+   "title": "LLVM AddressSanitizer documentation",
+   "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "tsan",
+   "title": "LLVM ThreadSanitizer documentation",
+   "url": "https://clang.llvm.org/docs/ThreadSanitizer.html",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "ubsan",
+   "title": "LLVM UndefinedBehaviorSanitizer documentation",
+   "url": "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "rust-book",
+   "title": "The Rust Programming Language",
+   "url": "https://doc.rust-lang.org/book/",
+   "kind": "book",
+   "cache": "none"
+  },
+  {
+   "id": "rbe",
+   "title": "Rust by Example",
+   "url": "https://doc.rust-lang.org/rust-by-example/",
+   "kind": "book",
+   "cache": "none"
+  },
+  {
+   "id": "rustlings",
+   "title": "Rustlings",
+   "url": "https://github.com/rust-lang/rustlings",
+   "kind": "exercises",
+   "cache": "none"
+  },
+  {
+   "id": "nomicon",
+   "title": "The Rustonomicon",
+   "url": "https://doc.rust-lang.org/nomicon/",
+   "kind": "book",
+   "cache": "none"
+  },
+  {
+   "id": "r4l",
+   "title": "Rust for Linux",
+   "url": "https://rust-for-linux.com/",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "rust-atomics",
+   "title": "Rust Atomics and Locks",
+   "url": "https://marabos.nl/atomics/",
+   "kind": "book",
+   "cache": "none"
+  },
+  {
+   "id": "missing",
+   "title": "The Missing Semester of Your CS Education",
+   "url": "https://missing.csail.mit.edu/",
+   "kind": "course",
+   "cache": "none"
+  },
+  {
+   "id": "nvim-docs",
+   "title": "Neovim documentation",
+   "url": "https://neovim.io/doc/",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "progit",
+   "title": "Pro Git",
+   "url": "https://git-scm.com/book/en/v2",
+   "kind": "book",
+   "cache": "none"
+  },
+  {
+   "id": "bithacks",
+   "title": "Bit Twiddling Hacks",
+   "url": "https://graphics.stanford.edu/~seander/bithacks.html",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "drepper",
+   "title": "What Every Programmer Should Know About Memory (Drepper)",
+   "url": "https://akkadia.org/drepper/cpumemory.pdf",
+   "kind": "paper",
+   "cache": "none"
+  },
+  {
+   "id": "preshing",
+   "title": "Preshing: acquire and release semantics",
+   "url": "https://preshing.com/20120913/acquire-and-release-semantics/",
+   "kind": "article",
+   "cache": "none"
+  },
+  {
+   "id": "algo-erickson",
+   "title": "Algorithms (Jeff Erickson)",
+   "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+   "kind": "book",
+   "cache": "none"
+  },
+  {
+   "id": "cp-algo",
+   "title": "cp-algorithms",
+   "url": "https://cp-algorithms.com/",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "ldd3",
+   "title": "Linux Device Drivers, 3rd edition",
+   "url": "https://lwn.net/Kernel/LDD3/",
+   "kind": "book",
+   "cache": "none"
+  },
+  {
+   "id": "kernelnewbies",
+   "title": "Linux Kernel Newbies",
+   "url": "https://kernelnewbies.org/",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "linux-insides",
+   "title": "Linux Insides",
+   "url": "https://github.com/0xax/linux-insides",
+   "kind": "book",
+   "cache": "none"
+  },
+  {
+   "id": "bpftrace",
+   "title": "bpftrace documentation",
+   "url": "https://bpftrace.org/docs/",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "raft",
+   "title": "In Search of an Understandable Consensus Algorithm (Raft)",
+   "url": "https://raft.github.io/raft.pdf",
+   "kind": "paper",
+   "cache": "none"
+  },
+  {
+   "id": "mit6824",
+   "title": "MIT 6.5840 Distributed Systems",
+   "url": "https://pdos.csail.mit.edu/6.824/",
+   "kind": "course",
+   "cache": "none"
+  },
+  {
+   "id": "cmu15445",
+   "title": "CMU 15-445 Database Systems",
+   "url": "https://15445.courses.cs.cmu.edu/",
+   "kind": "course",
+   "cache": "none"
+  },
+  {
+   "id": "craftinginterp",
+   "title": "Crafting Interpreters",
+   "url": "https://craftinginterpreters.com/",
+   "kind": "book",
+   "cache": "none"
+  },
+  {
+   "id": "llvm-tut",
+   "title": "LLVM Kaleidoscope tutorial",
+   "url": "https://llvm.org/docs/tutorial/",
+   "kind": "tutorial",
+   "cache": "none"
+  },
+  {
+   "id": "oss-guides",
+   "title": "Open Source Guides",
+   "url": "https://opensource.guide/",
+   "kind": "guide",
+   "cache": "none"
+  },
+  {
+   "id": "interview-hb",
+   "title": "Tech Interview Handbook",
+   "url": "https://www.techinterviewhandbook.org/",
+   "kind": "guide",
+   "cache": "none"
+  },
+  {
+   "id": "osdev-rust",
+   "title": "Writing an OS in Rust",
+   "url": "https://os.phil-opp.com/",
+   "kind": "tutorial",
+   "cache": "none"
+  },
+  {
+   "id": "proc5",
+   "title": "proc(5) manual page",
+   "url": "https://man7.org/linux/man-pages/man5/proc.5.html",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "epoll7",
+   "title": "epoll(7) manual page",
+   "url": "https://man7.org/linux/man-pages/man7/epoll.7.html",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "socket7",
+   "title": "socket(7) manual page",
+   "url": "https://man7.org/linux/man-pages/man7/socket.7.html",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "tcp7",
+   "title": "tcp(7) manual page",
+   "url": "https://man7.org/linux/man-pages/man7/tcp.7.html",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "signal7",
+   "title": "signal(7) manual page",
+   "url": "https://man7.org/linux/man-pages/man7/signal.7.html",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "pthreads7",
+   "title": "pthreads(7) manual page",
+   "url": "https://man7.org/linux/man-pages/man7/pthreads.7.html",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "elf5",
+   "title": "elf(5) manual page",
+   "url": "https://man7.org/linux/man-pages/man5/elf.5.html",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "rfc9110",
+   "title": "RFC 9110 HTTP Semantics",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110",
+   "kind": "spec",
+   "cache": "none"
+  },
+  {
+   "id": "rfc9112",
+   "title": "RFC 9112 HTTP/1.1",
+   "url": "https://www.rfc-editor.org/rfc/rfc9112",
+   "kind": "spec",
+   "cache": "none"
+  },
+  {
+   "id": "rfc793",
+   "title": "RFC 793 Transmission Control Protocol",
+   "url": "https://www.rfc-editor.org/rfc/rfc793",
+   "kind": "spec",
+   "cache": "none"
+  },
+  {
+   "id": "rfc1035",
+   "title": "RFC 1035 Domain Names - Implementation and Specification",
+   "url": "https://www.rfc-editor.org/rfc/rfc1035",
+   "kind": "spec",
+   "cache": "none"
+  },
+  {
+   "id": "perf-wiki",
+   "title": "Linux perf examples (Brendan Gregg)",
+   "url": "https://www.brendangregg.com/perf.html",
+   "kind": "reference",
+   "cache": "none"
+  },
+  {
+   "id": "flamegraph",
+   "title": "Flame Graphs (Brendan Gregg)",
+   "url": "https://www.brendangregg.com/flamegraphs.html",
+   "kind": "reference",
+   "cache": "none"
+  }
+ ]
+}

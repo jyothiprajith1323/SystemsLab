@@ -1,0 +1,68 @@
+{
+ "schema_version": 1,
+ "phases": [
+  {
+   "id": "P01",
+   "title": "Linux and Toolchain Foundations",
+   "dir": "foundations",
+   "project": "toolsmith",
+   "summary": "Fluency with the Linux environment, the C toolchain, binaries, debugging and problem decomposition."
+  },
+  {
+   "id": "P02",
+   "title": "C and Memory Engineering",
+   "dir": "memory",
+   "project": "memlab",
+   "summary": "Pointers, memory layout, undefined behaviour, data structures and allocator design."
+  },
+  {
+   "id": "P03",
+   "title": "Unix Processes and System Calls",
+   "dir": "processes",
+   "project": "minish",
+   "summary": "The process model, file descriptors, signals, pipes and job control."
+  },
+  {
+   "id": "P04",
+   "title": "Concurrency and Parallelism",
+   "dir": "concurrency",
+   "project": "threadforge",
+   "summary": "Threads, synchronisation, memory ordering and parallel system design."
+  },
+  {
+   "id": "P05",
+   "title": "Network Systems Engineering",
+   "dir": "networking",
+   "project": "netcore",
+   "summary": "The network stack, sockets, event loops and HTTP server construction."
+  },
+  {
+   "id": "P06",
+   "title": "Computer Architecture and Operating Systems",
+   "dir": "kernels",
+   "project": "kernellab",
+   "summary": "ISAs, assembly, traps, virtual memory, kernel locking and xv6 kernel labs."
+  },
+  {
+   "id": "P07",
+   "title": "Rust and Systems Observability",
+   "dir": "observability",
+   "project": "sysscope",
+   "summary": "Rust ownership and unsafe, concurrency, procfs, profiling and tooling."
+  },
+  {
+   "id": "P08",
+   "title": "Advanced Systems and Open-Source Engineering",
+   "dir": "open-source",
+   "project": null,
+   "summary": "Kernel internals, distributed systems, storage, compilers, security, performance and contribution."
+  },
+  {
+   "id": "OPT",
+   "title": "Optional Specialization Branches",
+   "dir": "open-source",
+   "project": null,
+   "summary": "Optional depth tracks. Never required for core completion."
+  }
+ ]
+}

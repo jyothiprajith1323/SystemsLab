@@ -1,0 +1,867 @@
+{
+ "schema_version": 1,
+ "modules": [
+  {
+   "id": "P05.M01",
+   "title": "TCP/IP, Ethernet, IP and DNS fundamentals",
+   "phase": "P05",
+   "difficulty": 2,
+   "optional": false,
+   "weight": 2,
+   "prerequisites": [
+    "P03.M01"
+   ],
+   "objectives": [
+    "Explain the TCP/IP layers and what each header carries",
+    "Describe the TCP handshake, retransmission and congestion at a conceptual level",
+    "Resolve DNS by hand with dig and read tcpdump captures"
+   ],
+   "theory": [
+    "Layering and encapsulation",
+    "TCP state machine overview"
+   ],
+   "resources": [
+    {
+     "id": "beej-net",
+     "role": "required",
+     "sections": "Ch.2 What is a socket? (layers)"
+    },
+    {
+     "id": "rfc793",
+     "role": "supplementary",
+     "sections": "Sections 2-3"
+    },
+    {
+     "id": "rfc1035",
+     "role": "supplementary",
+     "sections": "Section 4 Messages"
+    },
+    {
+     "id": "dis",
+     "role": "supplementary",
+     "sections": "the networking chapter"
+    }
+   ],
+   "exercises": [
+    "Capture a TCP handshake with tcpdump and annotate every field",
+    "Trace a DNS query step by step with dig +trace"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain a connection that hangs in SYN_SENT"
+   ],
+   "misconceptions": [
+    "'TCP preserves message boundaries'",
+    "'DNS is only UDP'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P05.M01.q1",
+     "question": "What does the three-way handshake establish?"
+    },
+    {
+     "id": "P05.M01.q2",
+     "question": "Why TIME_WAIT?"
+    },
+    {
+     "id": "P05.M01.q3",
+     "question": "What does a recursive resolver do?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P05.M01.c1",
+     "title": "Network fundamentals"
+    }
+   ],
+   "acceptance_criteria": [
+    "Annotated capture recorded",
+    "DNS trace explained",
+    "State diagram drawn from memory"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P05.M01.theory",
+     "P05.M01.practice",
+     "P05.M01.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P05.M02",
+   "missions": [
+    {
+     "id": "P05.M01.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P05.M01.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P05.M01.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P05.M02",
+   "title": "The sockets API: TCP and UDP",
+   "phase": "P05",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 3,
+   "prerequisites": [
+    "P05.M01",
+    "P03.M01"
+   ],
+   "objectives": [
+    "Write TCP and UDP clients and servers with the BSD socket API",
+    "Handle partial reads/writes, errors and address families",
+    "Use getaddrinfo correctly"
+   ],
+   "theory": [
+    "Socket lifecycle",
+    "Byte order and addressing"
+   ],
+   "resources": [
+    {
+     "id": "beej-net",
+     "role": "required",
+     "sections": "Ch.5 System calls; Ch.6 Client-server background"
+    },
+    {
+     "id": "socket7",
+     "role": "supplementary",
+     "sections": "Whole page"
+    },
+    {
+     "id": "tcp7",
+     "role": "supplementary",
+     "sections": "Whole page"
+    }
+   ],
+   "exercises": [
+    "Write a TCP echo server and client",
+    "Write a UDP ping with loss detection"
+   ],
+   "challenges": [
+    "C012"
+   ],
+   "debugging_exercises": [
+    "Fix a server that drops data when a client writes in small chunks"
+   ],
+   "misconceptions": [
+    "'One send equals one recv'",
+    "'bind failure means a bug' (SO_REUSEADDR/TIME_WAIT)"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P05.M02.q1",
+     "question": "Why is a loop required around send?"
+    },
+    {
+     "id": "P05.M02.q2",
+     "question": "What does listen's backlog do?"
+    },
+    {
+     "id": "P05.M02.q3",
+     "question": "IPv4 vs IPv6 in getaddrinfo?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P05.M02.c1",
+     "title": "Socket programming"
+    }
+   ],
+   "acceptance_criteria": [
+    "Challenge C012 passes",
+    "Client and server handle partial I/O",
+    "Error paths checked"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P05.M02.practice"
+    ],
+    "self_assessed_missions": [
+     "P05.M02.theory",
+     "P05.M02.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": null,
+   "next": "P05.M03",
+   "missions": [
+    {
+     "id": "P05.M02.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P05.M02.practice",
+     "kind": "practice",
+     "title": "Pass the module challenges: C012",
+     "done_when": [
+      "Every listed challenge's `make test` passes",
+      "Decomposition or debugging notes recorded where the challenge asks for them"
+     ],
+     "verify": {
+      "type": "challenges",
+      "ids": [
+       "C012"
+      ]
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P05.M02.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P05.M03",
+   "title": "Nonblocking I/O, poll, epoll and event loops",
+   "phase": "P05",
+   "difficulty": 4,
+   "optional": false,
+   "weight": 4,
+   "prerequisites": [
+    "P05.M02"
+   ],
+   "objectives": [
+    "Use O_NONBLOCK, poll and epoll (level and edge triggered)",
+    "Build an event loop with per-connection state machines",
+    "Reason about fairness and starvation"
+   ],
+   "theory": [
+    "Readiness vs completion models",
+    "Edge-triggered rules"
+   ],
+   "resources": [
+    {
+     "id": "epoll7",
+     "role": "required",
+     "sections": "Whole page"
+    },
+    {
+     "id": "beej-net",
+     "role": "required",
+     "sections": "Ch.7.3 poll and select"
+    },
+    {
+     "id": "man7",
+     "role": "supplementary",
+     "sections": "fcntl(2), accept4(2)"
+    }
+   ],
+   "exercises": [
+    "Convert the echo server to poll, then epoll",
+    "Handle 10,000 idle connections and measure memory"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Diagnose an edge-triggered loop that stalls"
+   ],
+   "misconceptions": [
+    "'Edge-triggered is just faster'",
+    "'epoll tells you when data is complete'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P05.M03.q1",
+     "question": "What must you do after an edge-triggered notification?"
+    },
+    {
+     "id": "P05.M03.q2",
+     "question": "Why use non-blocking accept?"
+    },
+    {
+     "id": "P05.M03.q3",
+     "question": "How do you avoid a busy loop?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P05.M03.c1",
+     "title": "Event-driven design"
+    }
+   ],
+   "acceptance_criteria": [
+    "Echo server runs on epoll",
+    "Idle-connection scaling measured",
+    "Stall diagnosed"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P05.M03.theory",
+     "P05.M03.practice",
+     "P05.M03.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P05.M04",
+   "missions": [
+    {
+     "id": "P05.M03.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P05.M03.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P05.M03.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P05.M04",
+   "title": "HTTP, partial I/O and back-pressure",
+   "phase": "P05",
+   "difficulty": 4,
+   "optional": false,
+   "weight": 4,
+   "prerequisites": [
+    "P05.M03"
+   ],
+   "objectives": [
+    "Parse HTTP/1.1 requests incrementally and robustly",
+    "Implement keep-alive, content-length and chunked basics",
+    "Apply back-pressure and timeouts to slow clients"
+   ],
+   "theory": [
+    "HTTP message framing",
+    "Slowloris-style resource exhaustion"
+   ],
+   "resources": [
+    {
+     "id": "rfc9112",
+     "role": "required",
+     "sections": "Sections 2-3 Message format; Section 6 Message body"
+    },
+    {
+     "id": "rfc9110",
+     "role": "supplementary",
+     "sections": "Sections 6-9"
+    },
+    {
+     "id": "man7",
+     "role": "supplementary",
+     "sections": "send(2) MSG_NOSIGNAL"
+    }
+   ],
+   "exercises": [
+    "Write an incremental request parser with a fuzzer",
+    "Handle a slow reader with write buffering and a high-water mark"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Fix a parser that mishandles a request split across reads"
+   ],
+   "misconceptions": [
+    "'A request arrives in one read'",
+    "'Content-Length can be trusted'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P05.M04.q1",
+     "question": "How do you detect a complete header block?"
+    },
+    {
+     "id": "P05.M04.q2",
+     "question": "What is request smuggling at a high level?"
+    },
+    {
+     "id": "P05.M04.q3",
+     "question": "Why cap header size?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P05.M04.c1",
+     "title": "Protocol implementation"
+    }
+   ],
+   "acceptance_criteria": [
+    "Parser fuzzed without crashes",
+    "Slow-client test passes",
+    "Header limits enforced"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P05.M04.theory",
+     "P05.M04.practice",
+     "P05.M04.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P05.M05",
+   "missions": [
+    {
+     "id": "P05.M04.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P05.M04.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P05.M04.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P05.M05",
+   "title": "Network security fundamentals",
+   "phase": "P05",
+   "difficulty": 4,
+   "optional": false,
+   "weight": 4,
+   "prerequisites": [
+    "P05.M04"
+   ],
+   "objectives": [
+    "Describe TLS at a conceptual level and use openssl s_client",
+    "Recognise common server vulnerabilities (DoS, parsing, injection)",
+    "Apply least privilege and input validation to a network service"
+   ],
+   "theory": [
+    "Threat modelling for network services",
+    "TLS handshake overview"
+   ],
+   "resources": [
+    {
+     "id": "rfc",
+     "role": "required",
+     "sections": "Search RFC 8446 (TLS 1.3) overview sections"
+    },
+    {
+     "id": "man7",
+     "role": "supplementary",
+     "sections": "capabilities(7), seccomp(2)"
+    }
+   ],
+   "exercises": [
+    "Inspect a TLS handshake with openssl s_client -debug",
+    "Write a threat model for your HTTP server"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Find the exploitable bug in a deliberately vulnerable request handler"
+   ],
+   "misconceptions": [
+    "'Internal service means no attacker'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P05.M05.q1",
+     "question": "What does a certificate prove?"
+    },
+    {
+     "id": "P05.M05.q2",
+     "question": "How do you limit blast radius of a compromised server?"
+    },
+    {
+     "id": "P05.M05.q3",
+     "question": "Why drop privileges after bind?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P05.M05.c1",
+     "title": "Secure service design"
+    }
+   ],
+   "acceptance_criteria": [
+    "Threat model written",
+    "TLS handshake annotated",
+    "Vulnerability found and fixed"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P05.M05.theory",
+     "P05.M05.practice",
+     "P05.M05.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P05.M06",
+   "missions": [
+    {
+     "id": "P05.M05.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P05.M05.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P05.M05.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P05.M06",
+   "title": "Project: NetCore",
+   "phase": "P05",
+   "difficulty": 5,
+   "optional": false,
+   "weight": 6,
+   "prerequisites": [
+    "P05.M04",
+    "P05.M05",
+    "P04.M05"
+   ],
+   "objectives": [
+    "Build an event-driven HTTP server in C",
+    "Test slow clients, malformed requests, connection exhaustion and partial writes",
+    "Measure throughput honestly"
+   ],
+   "theory": [
+    "Server architecture",
+    "Load testing methodology"
+   ],
+   "resources": [
+    {
+     "id": "beej-net",
+     "role": "required",
+     "sections": "Reference"
+    },
+    {
+     "id": "rfc9112",
+     "role": "required",
+     "sections": "Message framing"
+    },
+    {
+     "id": "epoll7",
+     "role": "required",
+     "sections": "Reference"
+    }
+   ],
+   "exercises": [
+    "Implement milestones in order",
+    "Write the throughput and limits report"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Fix a connection leak found by the exhaustion test"
+   ],
+   "misconceptions": [
+    "'Benchmarks with one client prove scalability'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P05.M06.q1",
+     "question": "What happens at the fd limit?"
+    },
+    {
+     "id": "P05.M06.q2",
+     "question": "How does your server shed load?"
+    },
+    {
+     "id": "P05.M06.q3",
+     "question": "What did your benchmark not measure?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P05.M06.c1",
+     "title": "Network server construction"
+    }
+   ],
+   "acceptance_criteria": [
+    "All NetCore milestone tests pass",
+    "No leaks under exhaustion test",
+    "Throughput report with method"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P05.M06.accept",
+     "P05.M06.parse",
+     "P05.M06.static",
+     "P05.M06.keepalive",
+     "P05.M06.slow",
+     "P05.M06.exhaust",
+     "P05.M06.report"
+    ],
+    "self_assessed_missions": [
+     "P05.M06.theory",
+     "P05.M06.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": "netcore",
+   "next": "P06.M01",
+   "missions": [
+    {
+     "id": "P05.M06.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P05.M06.accept",
+     "kind": "project-milestone",
+     "title": "Event loop and accept",
+     "done_when": [
+      "`make test-accept` passes in projects/netcore",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/netcore",
+      "target": "test-accept"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P05.M06.parse",
+     "kind": "project-milestone",
+     "title": "Incremental HTTP parser",
+     "done_when": [
+      "`make test-parse` passes in projects/netcore",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/netcore",
+      "target": "test-parse"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P05.M06.static",
+     "kind": "project-milestone",
+     "title": "Static file serving",
+     "done_when": [
+      "`make test-static` passes in projects/netcore",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/netcore",
+      "target": "test-static"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P05.M06.keepalive",
+     "kind": "project-milestone",
+     "title": "Keep-alive",
+     "done_when": [
+      "`make test-keepalive` passes in projects/netcore",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/netcore",
+      "target": "test-keepalive"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P05.M06.slow",
+     "kind": "project-milestone",
+     "title": "Slow-client handling",
+     "done_when": [
+      "`make test-slow` passes in projects/netcore",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/netcore",
+      "target": "test-slow"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P05.M06.exhaust",
+     "kind": "project-milestone",
+     "title": "Connection exhaustion",
+     "done_when": [
+      "`make test-exhaust` passes in projects/netcore",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/netcore",
+      "target": "test-exhaust"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P05.M06.report",
+     "kind": "report",
+     "title": "Throughput report",
+     "done_when": [
+      "Report file exists at benchmarks/netcore-report.md with at least 400 bytes of real content",
+      "Contents reflect measurements you ran"
+     ],
+     "verify": {
+      "type": "file",
+      "path": "benchmarks/netcore-report.md",
+      "min_bytes": 400
+     },
+     "evidence": "file"
+    },
+    {
+     "id": "P05.M06.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  }
+ ]
+}

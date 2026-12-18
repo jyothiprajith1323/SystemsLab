@@ -1,0 +1,1494 @@
+{
+ "schema_version": 1,
+ "modules": [
+  {
+   "id": "P01.M01",
+   "title": "Linux filesystem, permissions and ownership",
+   "phase": "P01",
+   "difficulty": 1,
+   "optional": false,
+   "weight": 1,
+   "prerequisites": [],
+   "objectives": [
+    "Navigate the FHS and explain what lives in /etc /proc /sys /dev /usr /var",
+    "Read and set mode bits, setuid/setgid/sticky, umask",
+    "Explain inodes, hard vs symbolic links, and mount points"
+   ],
+   "theory": [
+    "Filesystem hierarchy standard",
+    "Unix permission model and credentials (uid/gid/groups)"
+   ],
+   "resources": [
+    {
+     "id": "missing",
+     "role": "required",
+     "sections": "Lecture: The Shell; Course overview"
+    },
+    {
+     "id": "man7",
+     "role": "supplementary",
+     "sections": "chmod(1), chown(1), stat(1), inode(7), path_resolution(7)"
+    },
+    {
+     "id": "progit",
+     "role": "supplementary",
+     "sections": "Ch.1 Getting Started"
+    }
+   ],
+   "exercises": [
+    "Build a directory tree and predict `ls -l` before running it",
+    "Use stat/find to list every setuid binary on the system and explain why each needs it"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "A script fails with 'Permission denied' though the file looks executable: find the real cause (noexec mount, missing x on a parent dir)"
+   ],
+   "misconceptions": [
+    "'x on a directory means execute it' (it means traverse)",
+    "'chmod 777 fixes it' (it hides the real ownership problem)"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P01.M01.q1",
+     "question": "Why can you delete a file you cannot read?"
+    },
+    {
+     "id": "P01.M01.q2",
+     "question": "What does the sticky bit on /tmp protect against?"
+    },
+    {
+     "id": "P01.M01.q3",
+     "question": "How does a hard link differ from a symlink after the target is removed?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P01.M01.c1",
+     "title": "Read the FHS map from memory"
+    },
+    {
+     "id": "P01.M01.c2",
+     "title": "Diagnose permission failures from stat output"
+    }
+   ],
+   "acceptance_criteria": [
+    "Explain a permission failure using only stat, namei -l and mount output",
+    "Correctly predict umask effect on a new file and directory",
+    "Locate setuid binaries and justify one"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P01.M01.theory",
+     "P01.M01.practice",
+     "P01.M01.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P01.M02",
+   "missions": [
+    {
+     "id": "P01.M01.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M01.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M01.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P01.M02",
+   "title": "Shell, pipes, redirection and text processing",
+   "phase": "P01",
+   "difficulty": 1,
+   "optional": false,
+   "weight": 1,
+   "prerequisites": [
+    "P01.M01"
+   ],
+   "objectives": [
+    "Compose pipelines with grep/sed/awk/sort/uniq/cut/xargs",
+    "Use redirection, here-docs, file descriptors and exit statuses correctly",
+    "Write a defensive POSIX/bash script that passes ShellCheck"
+   ],
+   "theory": [
+    "Shell quoting and expansion order",
+    "Exit status, set -euo pipefail and its pitfalls"
+   ],
+   "resources": [
+    {
+     "id": "missing",
+     "role": "required",
+     "sections": "Lectures: Shell Tools and Scripting; Data Wrangling"
+    },
+    {
+     "id": "man7",
+     "role": "supplementary",
+     "sections": "bash(1) EXPANSION, REDIRECTION; pipe(7)"
+    }
+   ],
+   "exercises": [
+    "Answer five log-analysis questions with one-line pipelines",
+    "Rewrite a fragile script so it survives spaces in filenames"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Fix a script that deletes the wrong files when a variable is empty",
+    "Find why `cmd | while read` loses a variable"
+   ],
+   "misconceptions": [
+    "'Quotes are optional' (unquoted expansions split and glob)",
+    "'A pipeline fails if any stage fails' (only with pipefail)"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P01.M02.q1",
+     "question": "What does `2>&1 >file` do versus `>file 2>&1`?"
+    },
+    {
+     "id": "P01.M02.q2",
+     "question": "Why does `cd` inside a pipeline not change your directory?"
+    },
+    {
+     "id": "P01.M02.q3",
+     "question": "What does ShellCheck SC2086 warn about?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P01.M02.c1",
+     "title": "Fluent pipeline composition"
+    },
+    {
+     "id": "P01.M02.c2",
+     "title": "Safe shell scripting"
+    }
+   ],
+   "acceptance_criteria": [
+    "Pipelines pass a hidden test set",
+    "Script has zero ShellCheck warnings",
+    "Can state the expansion order and redirect semantics"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P01.M02.theory",
+     "P01.M02.practice",
+     "P01.M02.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P01.M03",
+   "missions": [
+    {
+     "id": "P01.M02.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M02.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M02.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P01.M03",
+   "title": "Git internals and workflows",
+   "phase": "P01",
+   "difficulty": 2,
+   "optional": false,
+   "weight": 2,
+   "prerequisites": [
+    "P01.M02"
+   ],
+   "objectives": [
+    "Explain blobs, trees, commits, refs and the index",
+    "Rewrite history safely with rebase/amend and recover with reflog",
+    "Use branches, bisect and a clean pull-request workflow"
+   ],
+   "theory": [
+    "Content-addressed object store",
+    "Merge vs rebase and what each does to history"
+   ],
+   "resources": [
+    {
+     "id": "progit",
+     "role": "required",
+     "sections": "Ch.2, 3, 7.6 Rewriting History, 10 Git Internals"
+    },
+    {
+     "id": "missing",
+     "role": "supplementary",
+     "sections": "Lecture: Version Control (Git)"
+    }
+   ],
+   "exercises": [
+    "Create a repo and inspect every object with `git cat-file`",
+    "Use `git bisect run` to find an injected regression"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Recover a branch deleted by mistake using reflog",
+    "Resolve a conflicting rebase without losing either side"
+   ],
+   "misconceptions": [
+    "'A branch is a copy of the code' (it is a movable pointer)",
+    "'Rebase is always dangerous' (only on shared history)"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P01.M03.q1",
+     "question": "What exactly does a commit hash cover?"
+    },
+    {
+     "id": "P01.M03.q2",
+     "question": "When is `git push --force-with-lease` still dangerous?"
+    },
+    {
+     "id": "P01.M03.q3",
+     "question": "How does bisect find a bad commit in O(log n)?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P01.M03.c1",
+     "title": "Git object model"
+    },
+    {
+     "id": "P01.M03.c2",
+     "title": "History repair and recovery"
+    }
+   ],
+   "acceptance_criteria": [
+    "Demonstrate the object model with cat-file output",
+    "Recover a lost commit via reflog in a sandbox repo",
+    "Describe a PR workflow that never force-pushes shared branches"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P01.M03.theory",
+     "P01.M03.practice",
+     "P01.M03.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P01.M04",
+   "missions": [
+    {
+     "id": "P01.M03.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M03.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M03.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P01.M04",
+   "title": "Neovim and tmux fluency",
+   "phase": "P01",
+   "difficulty": 1,
+   "optional": false,
+   "weight": 1,
+   "prerequisites": [
+    "P01.M02"
+   ],
+   "objectives": [
+    "Edit without the mouse: motions, operators, text objects, registers, macros",
+    "Use splits, buffers, quickfix and the `lab editor` modes",
+    "Run persistent tmux sessions with panes and project sessions"
+   ],
+   "theory": [
+    "Modal editing grammar (operator + motion)",
+    "tmux server/session/window/pane model"
+   ],
+   "resources": [
+    {
+     "id": "nvim-docs",
+     "role": "required",
+     "sections": "`:help user-manual`"
+    },
+    {
+     "id": "missing",
+     "role": "supplementary",
+     "sections": "Lectures: Editors (Vim); Command-line Environment"
+    }
+   ],
+   "exercises": [
+    "Complete `:Tutor` and then 20 refactors using only text objects and macros",
+    "Create a tmux layout script for a project session"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Recover an unsaved edit with undo history after a crash",
+    "Fix a broken keymap that swallowed <Esc>"
+   ],
+   "misconceptions": [
+    "'Vim is about memorising keys' (it is a composable grammar)",
+    "'tmux is only for remote servers'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P01.M04.q1",
+     "question": "What does `ciw` compose from?"
+    },
+    {
+     "id": "P01.M04.q2",
+     "question": "How do you reattach to a session after the terminal closes?"
+    },
+    {
+     "id": "P01.M04.q3",
+     "question": "What is the difference between a buffer, window and tab?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P01.M04.c1",
+     "title": "Efficient modal editing"
+    },
+    {
+     "id": "P01.M04.c2",
+     "title": "Persistent terminal workflow"
+    }
+   ],
+   "acceptance_criteria": [
+    "Complete the in-dashboard Vim module",
+    "Edit a file with only keyboard motions under a self-set time-box (self-timed, not tracked)",
+    "tmux session survives detaching"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P01.M04.theory",
+     "P01.M04.practice",
+     "P01.M04.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P01.M05",
+   "missions": [
+    {
+     "id": "P01.M04.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M04.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M04.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P01.M05",
+   "title": "Compilation pipeline: preprocess, compile, assemble, link",
+   "phase": "P01",
+   "difficulty": 2,
+   "optional": false,
+   "weight": 2,
+   "prerequisites": [
+    "P01.M02"
+   ],
+   "objectives": [
+    "Run each GCC stage separately and inspect its output",
+    "Explain symbols, relocations, static vs dynamic linking",
+    "Write a multi-file Makefile with dependency tracking"
+   ],
+   "theory": [
+    "cpp -> cc1 -> as -> ld stages",
+    "Symbol resolution, linkage and the One Definition Rule"
+   ],
+   "resources": [
+    {
+     "id": "dis",
+     "role": "required",
+     "sections": "Ch.2 C Programming Language, Ch.7 Assembly bits"
+    },
+    {
+     "id": "csapp",
+     "role": "supplementary",
+     "sections": "Ch.7 Linking"
+    },
+    {
+     "id": "godbolt",
+     "role": "supplementary",
+     "sections": "Interactive assembly view"
+    }
+   ],
+   "exercises": [
+    "Produce .i .s .o and executable from hello.c and annotate what changed at each step",
+    "Link two objects by hand with ld"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Fix an `undefined reference` and a `multiple definition` error and explain both"
+   ],
+   "misconceptions": [
+    "'The compiler produces the executable' (the linker does)",
+    "'static means private' (it depends on context)"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P01.M05.q1",
+     "question": "Which stage expands #include?"
+    },
+    {
+     "id": "P01.M05.q2",
+     "question": "What is a relocation entry for?"
+    },
+    {
+     "id": "P01.M05.q3",
+     "question": "Why does link order matter for static libraries?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P01.M05.c1",
+     "title": "Toolchain stages"
+    },
+    {
+     "id": "P01.M05.c2",
+     "title": "Linker error diagnosis"
+    }
+   ],
+   "acceptance_criteria": [
+    "Stage outputs captured and explained",
+    "Makefile rebuilds only what changed",
+    "Both linker errors diagnosed from nm output"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P01.M05.theory",
+     "P01.M05.practice",
+     "P01.M05.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P01.M06",
+   "missions": [
+    {
+     "id": "P01.M05.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M05.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M05.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P01.M06",
+   "title": "ELF structure and binary inspection",
+   "phase": "P01",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 3,
+   "prerequisites": [
+    "P01.M05"
+   ],
+   "objectives": [
+    "Describe the ELF header, program headers and sections",
+    "Use readelf, objdump, nm, strings, xxd to answer questions about a binary",
+    "Explain PLT/GOT at a conceptual level"
+   ],
+   "theory": [
+    "ELF file layout: segments vs sections",
+    "Dynamic loading and symbol binding"
+   ],
+   "resources": [
+    {
+     "id": "elf5",
+     "role": "required",
+     "sections": "Whole page"
+    },
+    {
+     "id": "csapp",
+     "role": "supplementary",
+     "sections": "Ch.7.4-7.12"
+    },
+    {
+     "id": "dis",
+     "role": "supplementary",
+     "sections": "Chapters covering linking and loading (consult the table of contents)"
+    }
+   ],
+   "exercises": [
+    "Map every byte of a tiny ELF's first 64 bytes by hand",
+    "Find main's address three different ways"
+   ],
+   "challenges": [
+    "C003"
+   ],
+   "debugging_exercises": [
+    "Given a stripped binary, recover what libc functions it calls"
+   ],
+   "misconceptions": [
+    "'Sections are what the loader uses' (the loader uses segments)",
+    "'strip removes the code'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P01.M06.q1",
+     "question": "What is e_entry?"
+    },
+    {
+     "id": "P01.M06.q2",
+     "question": "Why are .text and .data in different segments?"
+    },
+    {
+     "id": "P01.M06.q3",
+     "question": "What does lazy binding save?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P01.M06.c1",
+     "title": "Static binary analysis"
+    }
+   ],
+   "acceptance_criteria": [
+    "Challenge C003 passes",
+    "Header fields derived by hand match readelf",
+    "Can explain PLT/GOT in own words"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P01.M06.practice"
+    ],
+    "self_assessed_missions": [
+     "P01.M06.theory",
+     "P01.M06.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": null,
+   "next": "P01.M07",
+   "missions": [
+    {
+     "id": "P01.M06.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M06.practice",
+     "kind": "practice",
+     "title": "Pass the module challenges: C003",
+     "done_when": [
+      "Every listed challenge's `make test` passes",
+      "Decomposition or debugging notes recorded where the challenge asks for them"
+     ],
+     "verify": {
+      "type": "challenges",
+      "ids": [
+       "C003"
+      ]
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P01.M06.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P01.M07",
+   "title": "Debugging with GDB",
+   "phase": "P01",
+   "difficulty": 2,
+   "optional": false,
+   "weight": 2,
+   "prerequisites": [
+    "P01.M05"
+   ],
+   "objectives": [
+    "Use breakpoints, watchpoints, backtraces, frame inspection and core dumps",
+    "Debug optimized and sanitizer-instrumented builds",
+    "Script GDB for repeatable investigations"
+   ],
+   "theory": [
+    "Debug info (DWARF) basics",
+    "Stack frames and what a backtrace reconstructs"
+   ],
+   "resources": [
+    {
+     "id": "gdb",
+     "role": "required",
+     "sections": "Sample Session; Stack; Breakpoints; Watchpoints"
+    },
+    {
+     "id": "dis",
+     "role": "supplementary",
+     "sections": "the GDB section of the C debugging chapter"
+    }
+   ],
+   "exercises": [
+    "Debug a segfaulting program using only gdb and no prints",
+    "Capture and analyse a core file"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Find a corrupted-variable bug with a hardware watchpoint"
+   ],
+   "misconceptions": [
+    "'printf debugging is always inferior' (tools are chosen per problem)",
+    "'-O2 breaks the debugger' (it changes what you can see)"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P01.M07.q1",
+     "question": "What does `bt full` show that `bt` does not?"
+    },
+    {
+     "id": "P01.M07.q2",
+     "question": "Why can a watchpoint trigger far from the bug?"
+    },
+    {
+     "id": "P01.M07.q3",
+     "question": "How do you debug a crash that happened on another machine?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P01.M07.c1",
+     "title": "Interactive debugging"
+    }
+   ],
+   "acceptance_criteria": [
+    "Core file analysed to a root cause",
+    "Watchpoint finds the corrupting write",
+    "gdb session scripted and replayed"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P01.M07.theory",
+     "P01.M07.practice",
+     "P01.M07.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P01.M08",
+   "missions": [
+    {
+     "id": "P01.M07.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M07.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M07.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P01.M08",
+   "title": "Binary, hexadecimal and bitwise operations",
+   "phase": "P01",
+   "difficulty": 1,
+   "optional": false,
+   "weight": 1,
+   "prerequisites": [],
+   "objectives": [
+    "Convert between binary/hex/decimal and reason in two's complement",
+    "Use masks, shifts and rotations fluently",
+    "Explain endianness and integer overflow rules in C"
+   ],
+   "theory": [
+    "Two's complement and sign extension",
+    "Bit manipulation idioms"
+   ],
+   "resources": [
+    {
+     "id": "dis",
+     "role": "required",
+     "sections": "Ch.4 Binary and Data Representation"
+    },
+    {
+     "id": "bithacks",
+     "role": "supplementary",
+     "sections": "Counting bits; Swapping; Bit tricks"
+    },
+    {
+     "id": "csapp",
+     "role": "supplementary",
+     "sections": "Ch.2"
+    }
+   ],
+   "exercises": [
+    "Implement popcount, bit reversal and isolate-lowest-set-bit without looking up solutions",
+    "Print any integer in binary and decode IEEE-754 floats by hand"
+   ],
+   "challenges": [
+    "C001"
+   ],
+   "debugging_exercises": [
+    "A signed/unsigned comparison bug makes a loop run forever: find and fix it"
+   ],
+   "misconceptions": [
+    "'>> always divides by two' (not for negative signed values in all cases)",
+    "'Hex is a different number'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P01.M08.q1",
+     "question": "What is -1 in 8-bit two's complement and why?"
+    },
+    {
+     "id": "P01.M08.q2",
+     "question": "What does x & (x-1) do?"
+    },
+    {
+     "id": "P01.M08.q3",
+     "question": "Which operations on signed int overflow are undefined?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P01.M08.c1",
+     "title": "Bit-level reasoning"
+    }
+   ],
+   "acceptance_criteria": [
+    "Challenge C001 passes",
+    "Hand conversions correct on a self-made quiz",
+    "Endianness demo run and explained"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P01.M08.practice"
+    ],
+    "self_assessed_missions": [
+     "P01.M08.theory",
+     "P01.M08.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": null,
+   "next": "P01.M09",
+   "missions": [
+    {
+     "id": "P01.M08.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M08.practice",
+     "kind": "practice",
+     "title": "Pass the module challenges: C001",
+     "done_when": [
+      "Every listed challenge's `make test` passes",
+      "Decomposition or debugging notes recorded where the challenge asks for them"
+     ],
+     "verify": {
+      "type": "challenges",
+      "ids": [
+       "C001"
+      ]
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P01.M08.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P01.M09",
+   "title": "Basic computer architecture",
+   "phase": "P01",
+   "difficulty": 2,
+   "optional": false,
+   "weight": 2,
+   "prerequisites": [
+    "P01.M08"
+   ],
+   "objectives": [
+    "Describe CPU, registers, memory hierarchy, buses and the fetch-decode-execute cycle",
+    "Explain caches, pipelining and branch prediction at a conceptual level",
+    "Relate C constructs to what the CPU executes"
+   ],
+   "theory": [
+    "Von Neumann model",
+    "Memory hierarchy and locality"
+   ],
+   "resources": [
+    {
+     "id": "n2t",
+     "role": "required",
+     "sections": "Part I: Boolean logic to ALU/CPU (Projects 1-5 optional)"
+    },
+    {
+     "id": "dis",
+     "role": "supplementary",
+     "sections": "Ch.5 Computer Architecture"
+    },
+    {
+     "id": "csapp",
+     "role": "advanced",
+     "sections": "Ch.4 Processor Architecture"
+    }
+   ],
+   "exercises": [
+    "Trace a 5-line C function to assembly on godbolt and explain each instruction",
+    "Draw the memory hierarchy with real latency figures you measured"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain why an innocent loop reorder is 10x slower"
+   ],
+   "misconceptions": [
+    "'More GHz means faster' ",
+    "'Registers are fast memory' (they are not addressed memory)"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P01.M09.q1",
+     "question": "What happens on a cache miss?"
+    },
+    {
+     "id": "P01.M09.q2",
+     "question": "Why do pipelines hate unpredictable branches?"
+    },
+    {
+     "id": "P01.M09.q3",
+     "question": "What is the difference between architecture and microarchitecture?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P01.M09.c1",
+     "title": "Mental model of the machine"
+    }
+   ],
+   "acceptance_criteria": [
+    "Written explanation of fetch/decode/execute for one instruction",
+    "Measured latency table for L1/L2/L3/RAM from your own program",
+    "Assembly trace annotated"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "P01.M09.theory",
+     "P01.M09.practice",
+     "P01.M09.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": "P01.M10",
+   "missions": [
+    {
+     "id": "P01.M09.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M09.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M09.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P01.M10",
+   "title": "Algorithmic problem-solving and decomposition",
+   "phase": "P01",
+   "difficulty": 2,
+   "optional": false,
+   "weight": 2,
+   "prerequisites": [
+    "P01.M08"
+   ],
+   "objectives": [
+    "Decompose an underspecified problem into testable parts",
+    "Choose and justify data structures; analyse time and space complexity",
+    "Write tests before code and reason about edge cases"
+   ],
+   "theory": [
+    "Big-O analysis",
+    "Problem decomposition and invariants"
+   ],
+   "resources": [
+    {
+     "id": "algo-erickson",
+     "role": "required",
+     "sections": "Ch.0 Introduction, Ch.1 Recursion, Ch.2 Backtracking"
+    },
+    {
+     "id": "cp-algo",
+     "role": "supplementary",
+     "sections": "Basic techniques"
+    },
+    {
+     "id": "interview-hb",
+     "role": "advanced",
+     "sections": "Algorithms study guide"
+    }
+   ],
+   "exercises": [
+    "For each challenge: write a decomposition note before any code",
+    "Hand-prove the complexity of your solution"
+   ],
+   "challenges": [
+    "C002",
+    "C014"
+   ],
+   "debugging_exercises": [
+    "An 'accepted' solution is quadratic on large input: find the bottleneck"
+   ],
+   "misconceptions": [
+    "'If it passes the tests it is correct'",
+    "'Optimise first'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P01.M10.q1",
+     "question": "How do you recognise when a problem needs a hash map?"
+    },
+    {
+     "id": "P01.M10.q2",
+     "question": "What is a loop invariant?"
+    },
+    {
+     "id": "P01.M10.q3",
+     "question": "How do you test a function whose spec is ambiguous?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P01.M10.c1",
+     "title": "Decomposition"
+    },
+    {
+     "id": "P01.M10.c2",
+     "title": "Complexity analysis"
+    }
+   ],
+   "acceptance_criteria": [
+    "Challenges C002 and C014 pass",
+    "Decomposition notes recorded in the notebook for both",
+    "Complexity of each solution justified in writing"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P01.M10.practice"
+    ],
+    "self_assessed_missions": [
+     "P01.M10.theory",
+     "P01.M10.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": null,
+   "next": "P01.M11",
+   "missions": [
+    {
+     "id": "P01.M10.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M10.practice",
+     "kind": "practice",
+     "title": "Pass the module challenges: C002, C014",
+     "done_when": [
+      "Every listed challenge's `make test` passes",
+      "Decomposition or debugging notes recorded where the challenge asks for them"
+     ],
+     "verify": {
+      "type": "challenges",
+      "ids": [
+       "C002",
+       "C014"
+      ]
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P01.M10.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "P01.M11",
+   "title": "Project: Toolsmith (Unix utilities)",
+   "phase": "P01",
+   "difficulty": 3,
+   "optional": false,
+   "weight": 6,
+   "prerequisites": [
+    "P01.M02",
+    "P01.M05",
+    "P01.M07",
+    "P01.M10"
+   ],
+   "objectives": [
+    "Implement small Unix utilities against a precise spec",
+    "Build a shared test harness comparing against GNU behaviour",
+    "Document behaviour differences"
+   ],
+   "theory": [
+    "POSIX utility conventions and exit codes",
+    "Argument parsing and I/O error handling"
+   ],
+   "resources": [
+    {
+     "id": "man7",
+     "role": "required",
+     "sections": "Man pages for wc, cat, head, tail, cp, ls, grep, od"
+    },
+    {
+     "id": "beej-c",
+     "role": "required",
+     "sections": "File I/O chapter"
+    }
+   ],
+   "exercises": [
+    "Implement mywc, mycat, myhead, mytail, mycp, myod",
+    "Compare outputs with GNU tools on a corpus"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Make mycat handle EINTR, short writes and large files"
+   ],
+   "misconceptions": [
+    "'Utilities are trivial' (edge cases are the engineering)"
+   ],
+   "knowledge_check": [
+    {
+     "id": "P01.M11.q1",
+     "question": "How does cat detect end of file vs error?"
+    },
+    {
+     "id": "P01.M11.q2",
+     "question": "Why check the return of close()?"
+    },
+    {
+     "id": "P01.M11.q3",
+     "question": "What should your tool do on SIGPIPE?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "P01.M11.c1",
+     "title": "Writing robust small tools"
+    }
+   ],
+   "acceptance_criteria": [
+    "All Toolsmith milestone tests pass",
+    "Behaviour differences documented",
+    "Sanitizer run is clean"
+   ],
+   "verification": {
+    "automated_missions": [
+     "P01.M11.mywc",
+     "P01.M11.mycat",
+     "P01.M11.headtail",
+     "P01.M11.mycp",
+     "P01.M11.myod",
+     "P01.M11.sanitize"
+    ],
+    "self_assessed_missions": [
+     "P01.M11.theory",
+     "P01.M11.check"
+    ],
+    "method": "automated tests plus self-assessment"
+   },
+   "project": "toolsmith",
+   "next": "P02.M01",
+   "missions": [
+    {
+     "id": "P01.M11.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "P01.M11.mywc",
+     "kind": "project-milestone",
+     "title": "Implement mywc",
+     "done_when": [
+      "`make test-mywc` passes in projects/toolsmith",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/toolsmith",
+      "target": "test-mywc"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P01.M11.mycat",
+     "kind": "project-milestone",
+     "title": "Implement mycat",
+     "done_when": [
+      "`make test-mycat` passes in projects/toolsmith",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/toolsmith",
+      "target": "test-mycat"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P01.M11.headtail",
+     "kind": "project-milestone",
+     "title": "Implement myhead and mytail",
+     "done_when": [
+      "`make test-headtail` passes in projects/toolsmith",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/toolsmith",
+      "target": "test-headtail"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P01.M11.mycp",
+     "kind": "project-milestone",
+     "title": "Implement mycp",
+     "done_when": [
+      "`make test-mycp` passes in projects/toolsmith",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/toolsmith",
+      "target": "test-mycp"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P01.M11.myod",
+     "kind": "project-milestone",
+     "title": "Implement myod",
+     "done_when": [
+      "`make test-myod` passes in projects/toolsmith",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/toolsmith",
+      "target": "test-myod"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P01.M11.sanitize",
+     "kind": "project-milestone",
+     "title": "Sanitizer-clean build",
+     "done_when": [
+      "`make test-sanitize` passes in projects/toolsmith",
+      "Acceptance criteria in the project README are met"
+     ],
+     "verify": {
+      "type": "make",
+      "dir": "projects/toolsmith",
+      "target": "test-sanitize"
+     },
+     "evidence": "auto"
+    },
+    {
+     "id": "P01.M11.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  }
+ ]
+}

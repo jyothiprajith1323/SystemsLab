@@ -1,0 +1,983 @@
+{
+ "schema_version": 1,
+ "modules": [
+  {
+   "id": "O01.M01",
+   "title": "Specialization: Linux kernel engineering",
+   "phase": "OPT",
+   "difficulty": 5,
+   "optional": true,
+   "weight": 0,
+   "prerequisites": [
+    "P08.M01"
+   ],
+   "objectives": [
+    "Build and boot a custom kernel in QEMU",
+    "Write a small kernel module or Rust-for-Linux sample",
+    "Submit a patch to a mailing list workflow in a sandbox"
+   ],
+   "theory": [
+    "Kernel build system",
+    "Module and driver basics"
+   ],
+   "resources": [
+    {
+     "id": "kernelnewbies",
+     "role": "required",
+     "sections": "FirstKernelPatch"
+    },
+    {
+     "id": "ldd3",
+     "role": "supplementary",
+     "sections": "Ch.2-3"
+    },
+    {
+     "id": "r4l",
+     "role": "advanced",
+     "sections": "Quick start"
+    }
+   ],
+   "exercises": [
+    "Boot a kernel with your change in QEMU"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Debug a module panic with gdb on QEMU"
+   ],
+   "misconceptions": [
+    "'You can test kernels on the WSL kernel' (use QEMU)"
+   ],
+   "knowledge_check": [
+    {
+     "id": "O01.M01.q1",
+     "question": "How do you build out of tree?"
+    },
+    {
+     "id": "O01.M01.q2",
+     "question": "What is a kobject?"
+    },
+    {
+     "id": "O01.M01.q3",
+     "question": "How do you test a patch?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "O01.M01.c1",
+     "title": "Kernel development"
+    }
+   ],
+   "acceptance_criteria": [
+    "Module builds and loads in QEMU",
+    "Patch formatted per kernel conventions",
+    "Notes recorded"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "O01.M01.theory",
+     "O01.M01.practice",
+     "O01.M01.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": null,
+   "missions": [
+    {
+     "id": "O01.M01.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "O01.M01.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "O01.M01.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "O02.M01",
+   "title": "Specialization: Infrastructure engineering",
+   "phase": "OPT",
+   "difficulty": 4,
+   "optional": true,
+   "weight": 0,
+   "prerequisites": [
+    "P08.M06"
+   ],
+   "objectives": [
+    "Understand containers, namespaces, cgroups and service management",
+    "Operate and debug a small service fleet locally",
+    "Practise observability and incident response"
+   ],
+   "theory": [
+    "Linux isolation primitives",
+    "Service lifecycle"
+   ],
+   "resources": [
+    {
+     "id": "man7",
+     "role": "required",
+     "sections": "namespaces(7), cgroups(7)"
+    },
+    {
+     "id": "kdocs",
+     "role": "supplementary",
+     "sections": "cgroup-v2"
+    },
+    {
+     "id": "gregg",
+     "role": "supplementary",
+     "sections": "Observability"
+    }
+   ],
+   "exercises": [
+    "Build a tiny container runtime using namespaces and cgroups"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Debug a service that fails only under memory limits"
+   ],
+   "misconceptions": [
+    "'Containers are VMs'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "O02.M01.q1",
+     "question": "What does a PID namespace do?"
+    },
+    {
+     "id": "O02.M01.q2",
+     "question": "How does cgroup memory limiting work?"
+    },
+    {
+     "id": "O02.M01.q3",
+     "question": "What makes a good health check?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "O02.M01.c1",
+     "title": "Infrastructure literacy"
+    }
+   ],
+   "acceptance_criteria": [
+    "Mini runtime works",
+    "Limits enforced and observed",
+    "Runbook written"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "O02.M01.theory",
+     "O02.M01.practice",
+     "O02.M01.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": null,
+   "missions": [
+    {
+     "id": "O02.M01.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "O02.M01.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "O02.M01.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "O03.M01",
+   "title": "Specialization: Networking",
+   "phase": "OPT",
+   "difficulty": 5,
+   "optional": true,
+   "weight": 0,
+   "prerequisites": [
+    "P05.M06"
+   ],
+   "objectives": [
+    "Implement a user-space protocol component (e.g. TCP-lite or DNS resolver)",
+    "Use raw sockets, tc and netns for experiments",
+    "Analyse packet captures at scale"
+   ],
+   "theory": [
+    "Protocol implementation",
+    "Network emulation"
+   ],
+   "resources": [
+    {
+     "id": "rfc",
+     "role": "required",
+     "sections": "Relevant RFCs"
+    },
+    {
+     "id": "beej-net",
+     "role": "supplementary",
+     "sections": "Raw sockets sections"
+    },
+    {
+     "id": "man7",
+     "role": "supplementary",
+     "sections": "netlink(7), ip-netns(8)"
+    }
+   ],
+   "exercises": [
+    "Build a DNS stub resolver",
+    "Emulate loss and delay with network namespaces"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain retransmissions from a capture"
+   ],
+   "misconceptions": [
+    "'Loopback tests prove network behaviour'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "O03.M01.q1",
+     "question": "How do you emulate packet loss?"
+    },
+    {
+     "id": "O03.M01.q2",
+     "question": "What does tc netem do?"
+    },
+    {
+     "id": "O03.M01.q3",
+     "question": "Why use netns?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "O03.M01.c1",
+     "title": "Network engineering"
+    }
+   ],
+   "acceptance_criteria": [
+    "Resolver correct against dig",
+    "Emulated-loss experiment documented",
+    "Capture analysis written"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "O03.M01.theory",
+     "O03.M01.practice",
+     "O03.M01.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": null,
+   "missions": [
+    {
+     "id": "O03.M01.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "O03.M01.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "O03.M01.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "O04.M01",
+   "title": "Specialization: Compiler engineering",
+   "phase": "OPT",
+   "difficulty": 5,
+   "optional": true,
+   "weight": 0,
+   "prerequisites": [
+    "P08.M04"
+   ],
+   "objectives": [
+    "Write a backend or optimisation pass",
+    "Use LLVM as a library or MLIR concepts",
+    "Test compilers with differential testing"
+   ],
+   "theory": [
+    "SSA optimisations",
+    "Instruction selection overview"
+   ],
+   "resources": [
+    {
+     "id": "llvm-tut",
+     "role": "required",
+     "sections": "Chapters 4-8"
+    },
+    {
+     "id": "craftinginterp",
+     "role": "supplementary",
+     "sections": "Part III"
+    }
+   ],
+   "exercises": [
+    "Write a constant-folding pass on your toy IR"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Find a miscompile with a reducer"
+   ],
+   "misconceptions": [
+    "'Optimisations are always safe'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "O04.M01.q1",
+     "question": "What is dominance?"
+    },
+    {
+     "id": "O04.M01.q2",
+     "question": "How does a reducer work?"
+    },
+    {
+     "id": "O04.M01.q3",
+     "question": "What is a peephole?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "O04.M01.c1",
+     "title": "Compiler engineering"
+    }
+   ],
+   "acceptance_criteria": [
+    "Pass preserves semantics under tests",
+    "Differential test harness",
+    "Notes recorded"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "O04.M01.theory",
+     "O04.M01.practice",
+     "O04.M01.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": null,
+   "missions": [
+    {
+     "id": "O04.M01.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "O04.M01.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "O04.M01.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "O05.M01",
+   "title": "Specialization: Embedded systems",
+   "phase": "OPT",
+   "difficulty": 4,
+   "optional": true,
+   "weight": 0,
+   "prerequisites": [
+    "P06.M02"
+   ],
+   "objectives": [
+    "Program bare-metal RISC-V in QEMU",
+    "Write a UART/timer driver and interrupt handler",
+    "Use linker scripts and startup code"
+   ],
+   "theory": [
+    "Bare-metal bring-up",
+    "MMIO and interrupts"
+   ],
+   "resources": [
+    {
+     "id": "riscv",
+     "role": "required",
+     "sections": "Privileged spec, PLIC/CLINT concepts"
+    },
+    {
+     "id": "osdev",
+     "role": "supplementary",
+     "sections": "Bare Bones"
+    },
+    {
+     "id": "osdev-rust",
+     "role": "advanced",
+     "sections": "Freestanding Rust"
+    }
+   ],
+   "exercises": [
+    "Boot a bare-metal program that prints over UART in QEMU"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Debug a misaligned startup stack"
+   ],
+   "misconceptions": [
+    "'Embedded means small'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "O05.M01.q1",
+     "question": "What does the linker script place where?"
+    },
+    {
+     "id": "O05.M01.q2",
+     "question": "How does a driver wait for a device?"
+    },
+    {
+     "id": "O05.M01.q3",
+     "question": "What is volatile for?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "O05.M01.c1",
+     "title": "Embedded bring-up"
+    }
+   ],
+   "acceptance_criteria": [
+    "UART hello runs in QEMU",
+    "Timer interrupt demo",
+    "Linker script explained"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "O05.M01.theory",
+     "O05.M01.practice",
+     "O05.M01.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": null,
+   "missions": [
+    {
+     "id": "O05.M01.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "O05.M01.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "O05.M01.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "O06.M01",
+   "title": "Specialization: Storage systems",
+   "phase": "OPT",
+   "difficulty": 5,
+   "optional": true,
+   "weight": 0,
+   "prerequisites": [
+    "P08.M03"
+   ],
+   "objectives": [
+    "Implement a log-structured or B-tree store with compaction",
+    "Test crash consistency with fault injection",
+    "Benchmark device and filesystem behaviour"
+   ],
+   "theory": [
+    "Crash consistency",
+    "Compaction strategies"
+   ],
+   "resources": [
+    {
+     "id": "cmu15445",
+     "role": "required",
+     "sections": "Index and recovery lectures"
+    },
+    {
+     "id": "ostep",
+     "role": "supplementary",
+     "sections": "Ch.42"
+    }
+   ],
+   "exercises": [
+    "Add fault injection to your WAL tests"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Explain a lost write"
+   ],
+   "misconceptions": [
+    "'SSD behaviour is simple'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "O06.M01.q1",
+     "question": "What is write amplification?"
+    },
+    {
+     "id": "O06.M01.q2",
+     "question": "How does compaction affect latency?"
+    },
+    {
+     "id": "O06.M01.q3",
+     "question": "What does fsync order?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "O06.M01.c1",
+     "title": "Storage depth"
+    }
+   ],
+   "acceptance_criteria": [
+    "Crash tests pass",
+    "Compaction measured",
+    "Notes recorded"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "O06.M01.theory",
+     "O06.M01.practice",
+     "O06.M01.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": null,
+   "missions": [
+    {
+     "id": "O06.M01.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "O06.M01.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "O06.M01.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "O07.M01",
+   "title": "Specialization: Distributed systems",
+   "phase": "OPT",
+   "difficulty": 5,
+   "optional": true,
+   "weight": 0,
+   "prerequisites": [
+    "P08.M02"
+   ],
+   "objectives": [
+    "Implement Raft or Paxos-style replication in a simulator",
+    "Test with partitions and delays",
+    "Reason about linearizability checking"
+   ],
+   "theory": [
+    "Consensus implementation",
+    "Testing distributed systems"
+   ],
+   "resources": [
+    {
+     "id": "mit6824",
+     "role": "required",
+     "sections": "Labs (private)"
+    },
+    {
+     "id": "raft",
+     "role": "required",
+     "sections": "Full paper"
+    }
+   ],
+   "exercises": [
+    "Pass your own fault-injection suite"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Debug a split-brain trace"
+   ],
+   "misconceptions": [
+    "'Tests with no failures prove correctness'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "O07.M01.q1",
+     "question": "How do you simulate partitions?"
+    },
+    {
+     "id": "O07.M01.q2",
+     "question": "What is a linearizability checker?"
+    },
+    {
+     "id": "O07.M01.q3",
+     "question": "Why snapshotting?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "O07.M01.c1",
+     "title": "Distributed implementation"
+    }
+   ],
+   "acceptance_criteria": [
+    "Replication survives injected faults",
+    "Checker integrated",
+    "Notes recorded"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "O07.M01.theory",
+     "O07.M01.practice",
+     "O07.M01.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": null,
+   "missions": [
+    {
+     "id": "O07.M01.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "O07.M01.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "O07.M01.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  },
+  {
+   "id": "O08.M01",
+   "title": "Specialization: Systems security",
+   "phase": "OPT",
+   "difficulty": 5,
+   "optional": true,
+   "weight": 0,
+   "prerequisites": [
+    "P08.M05"
+   ],
+   "objectives": [
+    "Study exploitation classes and mitigations in a legal sandbox",
+    "Harden a service with seccomp, namespaces and capabilities",
+    "Fuzz a parser and triage crashes"
+   ],
+   "theory": [
+    "Exploit mitigations",
+    "Sandboxing and hardening"
+   ],
+   "resources": [
+    {
+     "id": "man7",
+     "role": "required",
+     "sections": "seccomp(2), namespaces(7)"
+    },
+    {
+     "id": "asan",
+     "role": "supplementary",
+     "sections": "Fuzzing with sanitizers"
+    },
+    {
+     "id": "kdocs",
+     "role": "supplementary",
+     "sections": "Security docs"
+    }
+   ],
+   "exercises": [
+    "Harden NetCore with a seccomp filter and test it"
+   ],
+   "challenges": [],
+   "debugging_exercises": [
+    "Triage a fuzz crash to exploitability class (your own sandbox)"
+   ],
+   "misconceptions": [
+    "'Mitigations make bugs harmless'"
+   ],
+   "knowledge_check": [
+    {
+     "id": "O08.M01.q1",
+     "question": "What does ASLR/NX/RELRO each stop?"
+    },
+    {
+     "id": "O08.M01.q2",
+     "question": "What is a gadget?"
+    },
+    {
+     "id": "O08.M01.q3",
+     "question": "How do you responsibly disclose?"
+    }
+   ],
+   "competencies": [
+    {
+     "id": "O08.M01.c1",
+     "title": "Security depth"
+    }
+   ],
+   "acceptance_criteria": [
+    "Hardened service passes tests",
+    "Fuzz triage report",
+    "Responsible-disclosure notes"
+   ],
+   "verification": {
+    "automated_missions": [],
+    "self_assessed_missions": [
+     "O08.M01.theory",
+     "O08.M01.practice",
+     "O08.M01.check"
+    ],
+    "method": "self-assessment"
+   },
+   "project": null,
+   "next": null,
+   "missions": [
+    {
+     "id": "O08.M01.theory",
+     "kind": "theory",
+     "title": "Study the theory and review required resources",
+     "done_when": [
+      "Required resources read",
+      "A note of at least 40 characters recording what you learned"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "O08.M01.practice",
+     "kind": "practice",
+     "title": "Complete the practical exercises",
+     "done_when": [
+      "Each exercise done by you without AI-generated solutions",
+      "A note describing what you built and what went wrong along the way (min 60 characters)"
+     ],
+     "verify": {
+      "type": "self"
+     },
+     "evidence": "self"
+    },
+    {
+     "id": "O08.M01.check",
+     "kind": "knowledge-check",
+     "title": "Answer the knowledge-check questions",
+     "done_when": [
+      "Every question answered in your own words (min 20 characters each)",
+      "Unsure answers flagged for revisit"
+     ],
+     "verify": {
+      "type": "quiz"
+     },
+     "evidence": "self"
+    }
+   ]
+  }
+ ]
+}
