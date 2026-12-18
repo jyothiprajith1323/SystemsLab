@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_seq": 1,
+ "generated_seq": 3,
  "overall_percent": 0,
  "formula": "overall% = sum(weight x completed_missions/total_missions) / sum(weight) over core modules; optional modules have weight 0",
  "phases": [
