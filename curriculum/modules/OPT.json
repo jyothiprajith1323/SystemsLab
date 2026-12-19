@@ -272,9 +272,9 @@
    ],
    "resources": [
     {
-     "id": "rfc",
+     "id": "rfc1035",
      "role": "required",
-     "sections": "Relevant RFCs"
+     "sections": "Section 3 Domain name space and RR definitions; Section 4 Messages (4.1 Format, 4.2 Transport)"
     },
     {
      "id": "beej-net",

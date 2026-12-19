@@ -14,6 +14,8 @@ The raw state database, notes, experiments, raw benchmark output, verification l
 - Images are referenced by stable URLs. GitHub's image proxy may show a cached copy for a short while after an update; no cache-busting commits are made.
 
 ## Profile README
+The section's text carries no counters: the percentage and competency counts are in the image (a stable URL), so the profile README changes only at milestones (a new current phase, a verified project) and the owner's profile history stays short. `lab status` and `lab doctor` show when the profile step is paused.
+
 `lab admin install-profile --yes` inserts one managed block into the profile repository's `README.md` (after the project grid, before the next picture block), and turns on automatic profile updates. After that, each sync that changes progress updates only the text between `<!-- systems-lab:start -->` and `<!-- systems-lab:end -->`. Everything else in the profile is left byte for byte as the owner wrote it. If the markers are missing or damaged, the line endings are mixed, or the profile checkout cannot fast-forward, the profile step stops with guidance instead of guessing, profile updates pause (the reason is recorded), and **the progress repository still syncs normally**. Network failures are simply retried on the next sync. Remove the block by deleting the two markers and what is between them.
 
 ## Safety
