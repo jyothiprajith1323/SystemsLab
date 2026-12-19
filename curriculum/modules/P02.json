@@ -911,6 +911,11 @@
    ],
    "resources": [
     {
+     "id": "libfuzzer",
+     "role": "required",
+     "sections": "Introduction; Options; Corpus; Fuzz Target"
+    },
+    {
      "id": "asan",
      "role": "required",
      "sections": "Pairing with fuzzers"

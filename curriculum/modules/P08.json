@@ -532,6 +532,11 @@
      "sections": "seccomp(2), capabilities(7), namespaces(7)"
     },
     {
+     "id": "owasp-cheats",
+     "role": "required",
+     "sections": "Input Validation; Secrets Management; Logging (apply to systems code)"
+    },
+    {
      "id": "kdocs",
      "role": "supplementary",
      "sections": "Security documentation"

@@ -4,7 +4,7 @@ Everything below was run on the development machine against synthetic fixtures. 
 
 | Suite | Result | Notes |
 |---|---|---|
-| Go unit and integration tests (`go test -race ./tests`) | 84 test functions + 7 fuzz targets (seed corpora), 0 failures | race detector on |
+| Go unit and integration tests (`go test -race ./tests`) | 90 test functions + 7 fuzz targets: 96 pass, 1 skipped by design, 0 fail (plus 40 subtests) | race detector on. The skipped test is the dry run against the owner's real profile README, which needs a local copy of that file; it was run once by hand against a read-only copy: the block lands after the project grid, before the next picture block, and removal restores the original byte for byte |
 | Fuzzing (`go test -fuzz`, 20-25 s per target) | 7 targets, no crashers | slug/notes paths, secret scanner, state restore, verify allowlist, transport selection, API bodies, profile markers |
 | End-to-end (`tests/e2e.sh`, network namespace, scratch HOME) | 58 / 58 | CLI + HTTP + sandboxed verification |
 | Startup (`tests/startup.sh`) | 24 / 24 | non-interactive shells, `-c`, stale or missing interop, hidden login shell, race of 5 terminals, loopback-only listener, service lifecycle |
@@ -17,14 +17,14 @@ Measured by merging the instrumented unit/integration profile with the instrumen
 
 | Scope | Statements covered | Target |
 |---|---|---|
-| Overall (backend + `cmd/lab`) | **82.7 %** (2379 / 2877) | about 80 % |
-| Critical security/state components (state, progress, engine, verify, server, ghsync, curriculum, notes) | **91.4 %** (1884 / 2061) | about 90 % |
-| Backend packages | 91.4 % (1966 / 2151) | |
+| Overall (backend + `cmd/lab`) | **82.9 %** (2414 / 2912) | about 80 % |
+| Critical security/state components (state, progress, engine, verify, server, ghsync, curriculum, notes) | **91.5 %** (1903 / 2079) | about 90 % |
+| Backend packages | 91.5 % (1985 / 2169) | |
 
-Per package: curriculum 84.9, dotfont 100, engine 89.6, ghsync 92.3, health 89.2, notes 88.7, progress 94.4, server 94.6, state 91.6, verify 85.7, cmd/lab 56.9.
+Per package: curriculum 84.9, dotfont 100, engine 89.6, ghsync 92.7, health 89.2, notes 88.7, progress 94.4, server 94.6, state 91.6, verify 85.7, cmd/lab 57.7.
 
 ### Exclusions and weak spots (not hidden)
-- `cmd/lab/service.go` (17 %): service lifecycle, browser launch and autostart need a real WSL session and systemd. They are covered by `tests/startup.sh` (24 checks) which is not instrumented, so the percentage understates them. Counting `cmd/lab` out, the backend is at 91.4 %.
+- `cmd/lab/service.go` (about 17 %): service lifecycle, browser launch and autostart need a real WSL session and systemd. They are covered by `tests/startup.sh` (24 checks) which is not instrumented, so the percentage understates them. Counting `cmd/lab` out, the backend is at 91.5 %.
 - `cmd/lab/main.go` (73 %): interactive paths (editor launch, `lab update`, terminal rendering) are exercised manually or by the UI suite.
 - `verify.go` (77 %): the unsandboxed fallback and benchmark probes.
 - No assertion-free tests are counted: fuzz targets assert properties (paths stay inside the notes directory, the scanner never misses a token, restore never corrupts, the allowlist never admits a path, `Select` never returns a production transport by accident, the profile markers preserve outside text).

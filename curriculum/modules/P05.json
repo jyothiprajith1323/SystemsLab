@@ -538,9 +538,9 @@
    ],
    "resources": [
     {
-     "id": "rfc",
+     "id": "rfc8446",
      "role": "required",
-     "sections": "Search RFC 8446 (TLS 1.3) overview sections"
+     "sections": "Section 1 Introduction; Section 2 Protocol Overview; Section 4.4 Authentication Messages"
     },
     {
      "id": "man7",
